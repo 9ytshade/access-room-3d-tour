@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access's Room — 3D Furniture &amp; Upgrade Spec Catalog (12 Items)</title>
+  <meta name="description" content="Interactive 3D renders, exact cm & inch dimensions, color hex finishes, and 1-click PNG spec cards for all 12 upgrade pieces in Access's studio transformation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Access's Room — 3D Furniture &amp; Fixture Spec Catalog (12 Items)" />
+  <meta property="og:description" content="Inspect every custom build and upgrade item in 3D with exact cm/inch dimensions, color swatches, carpenter notes, and downloadable PNG spec sheets." />
+  <meta property="og:url" content="https://9ytshade.github.io/access-room-3d-tour/catalog.html" />
+  <meta property="og:image" content="https://9ytshade.github.io/access-room-3d-tour/og-preview.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1115'/%3E%3Cpath d='M32 10L52 21v22L32 54 12 43V21z' fill='%231e222b' stroke='%23d97736' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 10v22m0 0l20-11M32 32L12 21' stroke='%23d97736' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f1115;
+      --foreground: #f1f3f5;
+      --card: #171a20;
+      --card-foreground: #f1f3f5;
+      --secondary: #242933;
+      --secondary-foreground: #e2e6ec;
+      --muted-foreground: #98a2b3;
+      --border: #2a303c;
+      --primary: #d97736;
+      --primary-foreground: #ffffff;
+      --warning: #f59e0b;
+      --link: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--background); color: var(--foreground); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased select-none">
+  <div class="flex flex-col w-full h-full">
+    <!-- Top Suite Navigation -->
+    <nav aria-label="Room Views" class="flex items-center justify-between gap-2 px-3 sm:px-4 py-1.5 bg-[#0b0d11] border-b border-[var(--border)] shrink-0 z-40 overflow-x-auto scroll-thin">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="./index.html" class="px-2.5 py-1 text-xs font-medium rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap transition-colors">Upgraded Studio</a>
+        <a href="./original.html" class="px-2.5 py-1 text-xs font-medium rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap transition-colors">Before (Original)</a>
+        <span class="text-[var(--border)] select-none">|</span>
+        <a href="./catalog.html" aria-current="page" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap">3D Furniture &amp; Specs (12)</a>
+      </div>
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>
+        ACCESS ROOM · CARPENTER &amp; SHOPPING SPECS
+      </span>
+    </nav>
+
+    <!-- Sub-Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-[var(--card)] border-b border-[var(--border)] shrink-0 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-semibold tracking-tight truncate">Access's Upgrade — 3D Furniture &amp; Build-Spec Catalog</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">12 individually rendered 3D items · Exact cm &amp; inch dimensions · Color hex finishes · Export PNG spec cards for carpenters or stores</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnToggleCatalog" class="lg:hidden px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">Items (12)</button>
+        <button id="btnCopySpec" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">Copy Spec Text</button>
+        <button id="btnExportPng" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">Export Spec PNG</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Studio Workspace -->
+    <div class="flex flex-1 min-h-0 relative overflow-hidden">
+      <!-- Left Catalog Directory -->
+      <aside id="catalogDrawer" class="hidden lg:flex flex-col absolute lg:static left-0 top-0 bottom-0 w-80 max-w-[88vw] bg-[var(--card)] border-r border-[var(--border)] z-30 shadow-2xl lg:shadow-none">
+        <div class="p-2.5 border-b border-[var(--border)] space-y-2 shrink-0">
+          <div class="grid grid-cols-4 gap-1" role="tablist" aria-label="Filter by Zone">
+            <button data-zone="all" class="zone-filter px-1.5 py-1.5 text-[11px] font-medium rounded-md transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">All (12)</button>
+            <button data-zone="sleep" class="zone-filter px-1.5 py-1.5 text-[11px] font-medium rounded-md transition-colors text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Sleep (4)</button>
+            <button data-zone="media" class="zone-filter px-1.5 py-1.5 text-[11px] font-medium rounded-md transition-colors text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">TV/Ent (4)</button>
+            <button data-zone="alcove" class="zone-filter px-1.5 py-1.5 text-[11px] font-medium rounded-md transition-colors text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Study (4)</button>
+          </div>
+          <input id="searchBox" type="search" placeholder="Search piece, phase, color..." aria-label="Search catalog" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div id="itemList" class="flex-1 overflow-y-auto scroll-thin p-2 space-y-1"></div>
+      </aside>
+
+      <!-- Center 3D Turntable -->
+      <main class="relative flex-1 min-w-0 h-full overflow-hidden flex flex-col">
+        <div class="relative flex-1 min-h-0">
+          <canvas id="glCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          <canvas id="dimCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+          <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5 z-20 pointer-events-none">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="stageCode" class="px-2 py-1 text-[11px] font-mono font-bold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] shadow">ACC-01</span>
+              <span id="stageZone" class="px-2 py-1 text-[11px] font-medium rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-[var(--foreground)]">Sleep Zone</span>
+              <span id="stageSource" class="hidden sm:inline-block px-2 py-1 text-[11px] font-medium rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-[#fbbf24]">Custom Build</span>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)]/95 border border-[var(--border)] shadow-sm pointer-events-auto">
+              <button id="btnSpin" class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors">Auto-Spin</button>
+              <button id="btnDims" class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[var(--secondary)] text-[var(--foreground)] transition-colors">Dims: On</button>
+              <button id="btnLight" class="px-2.5 py-1 text-[11px] font-medium rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)] transition-colors">Daylight</button>
+            </div>
+          </div>
+
+          <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none">
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)]/95 border border-[var(--border)] shadow-md pointer-events-auto overflow-x-auto scroll-thin">
+              <button data-ang="hero" class="ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">3/4 Hero</button>
+              <button data-ang="front" class="ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Front</button>
+              <button data-ang="side" class="ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Side</button>
+              <button data-ang="top" class="ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Top</button>
+              <button data-ang="back" class="ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">Rear</button>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)]/95 border border-[var(--border)] shadow-md pointer-events-auto">
+              <button id="btnPrev" aria-label="Previous Item" class="px-2.5 py-1 text-xs font-medium rounded-lg hover:bg-[var(--secondary)] transition-colors">← Prev</button>
+              <span id="lblIndex" class="px-1.5 text-[11px] font-mono text-[var(--muted-foreground)]">1 / 12</span>
+              <button id="btnNext" aria-label="Next Item" class="px-2.5 py-1 text-xs font-medium rounded-lg hover:bg-[var(--secondary)] transition-colors">Next →</button>
+              <button id="btnToggleSpecs" class="xl:hidden px-2.5 py-1 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--foreground)]">Specs</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Spec Panel -->
+      <aside id="specDrawer" class="hidden xl:flex flex-col absolute xl:static right-0 top-0 bottom-0 w-96 max-w-[92vw] bg-[var(--card)] border-l border-[var(--border)] z-30 shadow-2xl xl:shadow-none overflow-y-auto scroll-thin">
+        <div class="p-4 border-b border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="spCode" class="text-xs font-mono font-bold text-[var(--primary)]">ACC-01</span>
+            <span id="spPlacement" class="text-[11px] font-mono text-[var(--muted-foreground)] truncate">West Wall</span>
+          </div>
+          <h2 id="spName" class="text-base font-bold leading-snug">Item Name</h2>
+          <p id="spSummary" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 border-b border-[var(--border)] space-y-2.5 bg-[var(--background)]/60">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Exact Dimensions</h3>
+            <span id="spQty" class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">Qty: 1</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[10px] uppercase tracking-wider text-[#f59e0b] font-semibold">Width (W)</div>
+              <div id="spWcm" class="text-sm font-mono font-bold mt-0.5">158 cm</div>
+              <div id="spWin" class="text-[10px] font-mono text-[var(--muted-foreground)]">62.2 in</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[10px] uppercase tracking-wider text-[#38bdf8] font-semibold">Depth (D)</div>
+              <div id="spDcm" class="text-sm font-mono font-bold mt-0.5">8 cm</div>
+              <div id="spDin" class="text-[10px] font-mono text-[var(--muted-foreground)]">3.1 in</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[10px] uppercase tracking-wider text-[#4ade80] font-semibold">Height (H)</div>
+              <div id="spHcm" class="text-sm font-mono font-bold mt-0.5">115 cm</div>
+              <div id="spHin" class="text-[10px] font-mono text-[var(--muted-foreground)]">45.3 in</div>
+            </div>
+          </div>
+          <div id="spDimNote" class="text-[11px] text-[var(--muted-foreground)] leading-snug"></div>
+        </div>
+
+        <div class="p-4 border-b border-[var(--border)] space-y-2.5">
+          <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Colors &amp; Finishes</h3>
+          <div id="spColors" class="space-y-2"></div>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div>
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Materials &amp; Construction</h3>
+            <p id="spMaterial" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Carpenter / Installation Notes</h3>
+            <ul id="spNotes" class="text-xs space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed"></ul>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)]">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Online Store Search Keywords</h3>
+            <div id="spKeywords" class="text-[11px] font-mono p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--link)] select-all break-words"></div>
+          </div>
+          <div class="pt-1 flex gap-2">
+            <a id="spRoomLink" href="./index.html" class="flex-1 text-center px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">View in Upgraded 3D Room →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ITEMS = [
+    {
+      id: 'ACC-01', zone: 'sleep', zoneLabel: 'Sleep · Phase 2', source: 'Custom Upholsterer',
+      name: 'Vertical-Fluted Charcoal Wall Headboard + 2700K Halo',
+      placement: 'West Wall behind Kept Divan Bed (Z: 1.66–3.24 m)', qty: '1',
+      w: 158, d: 8, h: 115,
+      dimNote: 'Mounts flush on West wall behind Access\'s existing 154 cm wide charcoal quilted divan base (slides bed 8 cm East; still leaves 41 cm clearance from open entry door).',
+      summary: 'Wall-mounted vertical channel-tufted dark charcoal upholstered headboard with a recessed 2700K warm amber perimeter LED halo, paired with hotel graphite/oatmeal/terracotta bedding.',
+      colors: [
+        { name: 'Charcoal Textured Linen', hex: '#2B2E35', role: 'Vertical-fluted padded panels' },
+        { name: 'Warm 2700K Recessed LED', hex: '#F59E42', role: 'Rear perimeter wall wash' },
+        { name: 'Burnt Terracotta Throw', hex: '#AD5635', role: 'Accent foot throw & bolster' }
+      ],
+      material: '18 mm marine plywood backing with 4 cm high-density foam flutes upholstered in stain-resistant dark charcoal woven fabric; recessed 2 cm aluminum rear LED channel with warm 2700K COB strip.',
+      notes: [
+        'Mount via hidden French cleat starting at Y = 36 cm (tucked seamlessly behind the 60 cm tall divan mattress) up to Y = 151 cm.',
+        'Inset rear LED strip 3 cm inward from top and side edges so only soft indirect halo glow hits the matte charcoal wall.',
+        'Pair with dark graphite duvet cover, crisp white fitted sheet, oatmeal linen pillows, and a burnt-terracotta knitted foot throw.'
+      ],
+      keywords: 'vertical fluted upholstered wall headboard charcoal grey 5ft 158cm LED backlit panel',
+      roomLink: './index.html#bed',
+      cam: { yaw: -0.58, pitch: 0.24, dist: 2.35 }
+    },
+    {
+      id: 'ACC-02', zone: 'sleep', zoneLabel: 'Sleep · Phase 2', source: 'Carpenter + Store',
+      name: 'Floating Walnut Bedside Shelf & Frosted Mushroom Lamp',
+      placement: 'West Wall North of Bed (Z: 1.20–1.62 m, Y: 54 cm)', qty: '1 Set',
+      w: 42, d: 30, h: 42,
+      dimNote: 'Drawer box is 42 × 30 × 14 cm; combined height with frosted glass mushroom lamp on top is ~42 cm. Leaves 1.20 m walk clearance to TV wall.',
+      summary: 'Drilled floating American Walnut bedside drawer shelf with matte-black handle, topped with a warm dimmable frosted-glass mushroom bedside lamp.',
+      colors: [
+        { name: 'Warm American Walnut Satin', hex: '#6E472F', role: 'Floating drawer box' },
+        { name: 'Matte Black Steel', hex: '#181A1E', role: 'Minimalist bar pull' },
+        { name: 'Warm Opal Frosted Glass', hex: '#F6EDE0', role: '2700K mushroom table lamp' }
+      ],
+      material: '25 mm American walnut-veneered HDF box with concealed heavy-duty steel mounting brackets and soft-close drawer slides; blown opal-glass dome lamp with warm E14 LED bulb.',
+      notes: [
+        'Drill bottom rear cable notch (25 mm) for clean phone charger & lamp cord drop.',
+        'Mount top surface at Y = 61 cm to sit flush with Access\'s 60 cm tall divan mattress height.'
+      ],
+      keywords: 'floating walnut bedside nightstand drawer 42cm frosted glass mushroom table lamp warm 2700k',
+      roomLink: './index.html#bed',
+      cam: { yaw: 0.56, pitch: 0.30, dist: 1.05 }
+    },
+    {
+      id: 'ACC-03', zone: 'sleep', zoneLabel: 'Sleep · Phase 2', source: 'Custom Glass + Hardware',
+      name: 'Warm-Backlit Full-Length Dressing Mirror + 3 Wall Pegs',
+      placement: 'NW West Wall (Z: 0.54–1.10 m) + Pegs (Z: 0.16–0.40 m)', qty: '1 Mirror + 3 Pegs',
+      w: 56, d: 4, h: 172,
+      dimNote: 'Mirror hangs Y = 20 cm to 192 cm between bedside shelf and NW corner; 3 matte-black wooden coat pegs sit beside it at Y = 156 cm for backpack & cap.',
+      summary: 'Sleek slim matte-black aluminum full-length dressing mirror with integrated 2700K backlit wall halo, paired with 3 matte-black turned wall pegs.',
+      colors: [
+        { name: 'Matte Black Aluminum', hex: '#17191D', role: 'Slim 2 cm perimeter bezel & pegs' },
+        { name: 'Copper-Free Silver Mirror', hex: '#A4ADB8', role: '5 mm distortion-free glass' },
+        { name: 'Warm 2700K Backlight', hex: '#F59E42', role: 'Diffused rear halo LED' }
+      ],
+      material: '5 mm copper-free clear mirror backed with shatter-proof film in a matte-black anodized aluminum frame; 12V warm 2700K COB LED strip with touch dimmer; 3 solid hardwood matte-black wall pegs.',
+      notes: [
+        'Anchor top and bottom cleats into concrete block with 8 mm wall plugs.',
+        'Mount the 3 matte-black coat pegs 12 cm apart in the NW corner so Access\'s cap and backpack hang intentionally without cluttering the TV wall.'
+      ],
+      keywords: 'full length LED backlit wall mirror matte black frame 56x172cm matte black wood wall coat pegs',
+      roomLink: './index.html#bed',
+      cam: { yaw: 0.52, pitch: 0.14, dist: 2.30 }
+    },
+    {
+      id: 'ACC-04', zone: 'sleep', zoneLabel: 'Flooring · Phase 1', source: 'Ready-Made Buy',
+      name: 'Woven Charcoal-Oatmeal Low-Pile Area Rug',
+      placement: 'Main Bedroom Center Floor (X: 0.72–2.72 m, Z: 0.44–2.04 m)', qty: '1',
+      w: 200, d: 160, h: 2,
+      dimNote: 'Tucks ~38 cm under the North edge of the divan bed and frames the TV console walkway while keeping beige ceramic floor clear around the entry door.',
+      summary: 'Flat-woven textured charcoal and warm oatmeal border area rug that softens room acoustics and unifies the beige tiles with the dark-modern palette.',
+      colors: [
+        { name: 'Heather Charcoal Weave', hex: '#403E42', role: 'Primary woven field' },
+        { name: 'Warm Oatmeal Border', hex: '#C8BCA9', role: 'Subtle framed inlay line' }
+      ],
+      material: '10 mm low-pile stain-resistant polypropylene/cotton flatweave with non-slip latex backing — easy to vacuum and zero door-sweep snag.',
+      notes: [
+        'Keep 12 cm clear gap from the floating TV console drop shadow and 48 cm clear of the entry door swing arc.',
+        'Use double-sided rug tape on the two front corners for crisp, curl-free edges.'
+      ],
+      keywords: 'charcoal oatmeal woven flatweave area rug 200x160cm modern minimalist low pile',
+      roomLink: './index.html#dollhouse',
+      cam: { yaw: -0.45, pitch: 0.72, dist: 2.65 }
+    },
+    {
+      id: 'ACC-05', zone: 'media', zoneLabel: 'Windows · Phase 1', source: 'Curtain Maker',
+      name: 'Floor-to-Ceiling Charcoal Linen & Smoke Sheer Curtains',
+      placement: 'South Window (184 cm) + North Passage (120 cm)', qty: '2 Sets',
+      w: 204, d: 14, h: 278,
+      dimNote: 'Mounted on ceiling-flush matte-black double tracks (Y = 283 cm) dropping 278 cm to 2 cm above floor — maximizes perceived ceiling height.',
+      summary: 'Tailored pinch-pleat blackout matte charcoal linen curtain panels layered over translucent smoke-white voile sheers, replacing the busy damask curtains.',
+      colors: [
+        { name: 'Matte Charcoal Blackout Linen', hex: '#282B32', role: 'Outer thermal & privacy panels' },
+        { name: 'Soft Smoke-White Voile', hex: '#D6D4CF', role: 'Daytime diffused sheer layer' },
+        { name: 'Matte Black Ceiling Track', hex: '#16181C', role: 'Flush double aluminum rail' }
+      ],
+      material: '320 GSM heavyweight matte linen-blend dimout/blackout fabric + airy polyester-linen voile sheer on silent glider ceiling-mounted matte-black tracks.',
+      notes: [
+        'North passage gets a single full-width charcoal linen curtain (120 × 278 cm) hiding the doorway seamlessly.',
+        'South window gets double track: full smoke sheer behind + two generous charcoal linen side panels that stack cleanly beside the window.'
+      ],
+      keywords: 'floor to ceiling charcoal blackout linen curtains smoke white sheer ceiling curtain track black',
+      roomLink: './index.html#bed',
+      cam: { yaw: 0.42, pitch: 0.14, dist: 3.35 }
+    },
+    {
+      id: 'ACC-06', zone: 'alcove', zoneLabel: 'Alcove · Phase 1', source: 'Blinds Installer',
+      name: 'Inside-Mount Charcoal & White Day/Night Zebra Blind',
+      placement: 'East Barred Alcove Window Recess (Z: 0.72–1.72 m)', qty: '1',
+      w: 100, d: 7, h: 130,
+      dimNote: 'Recessed strictly inside the 100 × 130 cm barred window reveal — reclaims 12 cm of chair space in the narrow alcove and cleanly clears the Split AC at Y = 254 cm.',
+      summary: 'Crisp inside-recess Day/Night Zebra roller blind in alternating charcoal and sheer white horizontal bands with a matte-black top cassette.',
+      colors: [
+        { name: 'Charcoal Dimout Bands', hex: '#25282F', role: 'Privacy horizontal stripes' },
+        { name: 'Translucent White Mesh', hex: '#E8ECF2', role: 'Daylight filtering stripes' },
+        { name: 'Matte Black Cassette', hex: '#16181C', role: 'Top roller housing & chain' }
+      ],
+      material: '100% polyester double-layer zebra fabric with weighted bottom aluminum bar and matte-black powder-coated top valance cassette.',
+      notes: [
+        'Measure exact inside window reveal minus 1 cm before cutting so it clears the steel burglar bars smoothly.',
+        'Eliminates floor-length fabric behind the desk and office chair casters.'
+      ],
+      keywords: 'charcoal white day night zebra roller blind 100x130cm matte black cassette inside mount',
+      roomLink: './index.html#alcove',
+      cam: { yaw: 0.48, pitch: 0.16, dist: 1.95 }
+    },
+    {
+      id: 'ACC-07', zone: 'media', zoneLabel: 'TV Wall · Phase 3', source: 'Lighting + Decor Buy',
+      name: 'TV Wall 2700K LED Halo, Soundbar, Baskets & Ceramic Vase',
+      placement: 'North Wall Existing Carrara Marble Backdrop & Console', qty: '1 Kit',
+      w: 154, d: 30, h: 112,
+      dimNote: 'Retrofits onto Access\'s existing 132×112 cm Carrara marble TV backdrop and 154×30 cm floating console — zero carpentry tear-out required.',
+      summary: 'Upgrades the existing marble TV wall with 2700K amber perimeter LED strips (behind TV panel & beneath console), concealed cables, 80 cm matte-black soundbar, 2 woven baskets & sculptural ceramic pampas vase.',
+      colors: [
+        { name: 'Warm 2700K COB LED Strip', hex: '#F59E42', role: 'Marble panel & console halo' },
+        { name: 'Matte Black Soundbar & Vase', hex: '#14161A', role: 'Audio & sculptural right decor' },
+        { name: 'Charcoal Woven Baskets', hex: '#282B31', role: '2× open-bay cable/item bins' }
+      ],
+      material: '5 m 12V high-density 2700K COB LED strip + slim dimmer driver, paintable PVC cable cover, 80 cm compact Bluetooth/HDMI soundbar, 2 woven rope/felt baskets (32 × 24 × 12.5 cm), matte-black ceramic vase + dried pampas/eucalyptus.',
+      notes: [
+        'Move the orange extension strip inside the left or right closed marble console cabinet and pass the single power cord cleanly behind the fluted slats.',
+        'Replace bright primary-color plastic flowers with the matte-black ceramic vase + neutral pampas & greenery.'
+      ],
+      keywords: '2700K warm white COB LED strip 5m compact matte black soundbar 80cm charcoal woven baskets matte black ceramic pampas vase',
+      roomLink: './index.html#tv_wall',
+      cam: { yaw: 0.42, pitch: 0.18, dist: 2.35 }
+    },
+    {
+      id: 'ACC-08', zone: 'media', zoneLabel: 'Lighting · Phase 3', source: 'Lighting Store',
+      name: 'Architectural Matte-Black Up-Down Linear Wall Sconces',
+      placement: 'North TV Wall (X: 1.42 m) & South Wall (X: 2.50 m)', qty: 'Set of 2',
+      w: 8, d: 10, h: 45,
+      dimNote: 'Direct 1-for-1 wire replacement for the two existing frosted half-dome sconces — paints vertical warm 2700K light cones up and down the matte charcoal walls.',
+      summary: 'Minimalist matte-black aluminum linear wall sconces casting warm 2700K bi-directional up-and-down accent washes.',
+      colors: [
+        { name: 'Matte Black Anodized Aluminum', hex: '#15171B', role: 'Slim rectangular body' },
+        { name: 'Warm 2700K Diffused Beam', hex: '#F7B55C', role: 'Top & bottom LED optics' }
+      ],
+      material: 'Die-cast matte-black aluminum housing with frosted acrylic upper/lower beam lenses and integrated 10W 2700K warm-white LED driver (AC 220V).',
+      notes: [
+        'Reuse existing wall sconce wiring points — paint over the vertical white PVC conduit in matching charcoal wall paint so it vanishes.',
+        'Choose 2700K–3000K warm white (never cool 6500K blue-white) to harmonize with the walnut & marble.'
+      ],
+      keywords: 'matte black linear up down wall sconce 45cm 2700K warm white modern architectural LED',
+      roomLink: './index.html#tv_wall',
+      cam: { yaw: 0.62, pitch: 0.18, dist: 0.92 }
+    },
+    {
+      id: 'ACC-09', zone: 'alcove', zoneLabel: 'Study · Phase 4', source: 'Custom Carpenter Build',
+      name: 'Custom Warm Walnut & Matte-Black Steel Executive Desk',
+      placement: 'East Study Alcove South Wall (X: 3.46–4.96 m, Z: 1.44–2.00 m)', qty: '1',
+      w: 150, d: 56, h: 75,
+      dimNote: 'Replaces the bright-green desk while leaving 86 cm clear chair & wardrobe-door aisle inside the 142 cm wide alcove; fits a 27" monitor on arm + laptop on stand + reused mesh chair.',
+      summary: 'Clean 1.50 m American Walnut desktop on sturdy matte-black powder-coated steel T-legs with an under-desk concealed steel cable management tray.',
+      colors: [
+        { name: 'Warm American Walnut Satin', hex: '#6E472F', role: '38 mm desktop slab' },
+        { name: 'Matte Black Powder-Coated Steel', hex: '#16181C', role: 'T-legs & rear cable tray' },
+        { name: 'Dark Felt Desk Pad', hex: '#25282F', role: '84 × 36 cm wool-felt mat' }
+      ],
+      material: '38 mm thick American walnut butcher-block or walnut-veneered HDF core with matching solid edge banding and matte polyurethane finish; 50 × 50 mm square steel T-frame legs + 132 cm rear cable tray.',
+      notes: [
+        'Keep desk depth strictly 56 cm (not 70 cm) so Access\'s existing horizontal-ribbed mesh swivel chair rolls freely without hitting the walnut wardrobe doors.',
+        'Mount a heavy-duty C-clamp single monitor arm for a 27" QHD display + warm LED monitor light bar.'
+      ],
+      keywords: '150x56cm walnut desktop matte black steel T leg minimalist office desk cable tray felt desk mat',
+      roomLink: './index.html#alcove',
+      cam: { yaw: 0.56, pitch: 0.30, dist: 2.65 }
+    },
+    {
+      id: 'ACC-10', zone: 'alcove', zoneLabel: 'Study · Phase 4', source: 'Carpenter + Store',
+      name: '2-Row Walnut Study Shelves, Storage Cubes & 3 Award Frames',
+      placement: 'Alcove South Wall Above Desk (Y: 154 / 194 / 248 cm)', qty: '2 Shelves + 3 Cubes + 3 Frames',
+      w: 136, d: 22, h: 120,
+      dimNote: 'Two 136 × 22 × 3.6 cm walnut boards spaced 40 cm apart (Row 1 holds books + 2700K under-shelf task LED; Row 2 holds 3 charcoal storage cubes; 3 award frames align cleanly above).',
+      summary: 'Transforms the vertical wall above the walnut desk into an organized executive backdrop — replacing messy amber plastic jugs with charcoal storage cubes and showcasing Access\'s 3 certificates identically framed.',
+      colors: [
+        { name: 'Warm American Walnut Satin', hex: '#6E472F', role: '2× 36 mm floating shelves' },
+        { name: 'Charcoal Fabric Storage Cubes', hex: '#33363F', role: '3× 28×20×24 cm lidded boxes' },
+        { name: 'Matte Black Gallery Frames', hex: '#141518', role: '3× unified A4 certificate frames' }
+      ],
+      material: '36 mm walnut-veneered HDF floating boards on heavy-duty concealed steel wall rods; 128 cm recessed 2700K under-shelf LED strip; 3 structured linen storage cubes with tan pulls; 3 matching slim matte-black aluminum A4 frames.',
+      notes: [
+        'Relocating the 3 certificates from the cluttered edge of the TV slats into a clean 3-across gallery row above the desk elevates both the TV wall and the office nook.',
+        'Conceal the AVS voltage protector cord loop in painted charcoal trunking on the adjacent East corner.'
+      ],
+      keywords: 'floating walnut wall shelf 136cm recessed LED strip charcoal linen storage cubes set of 3 matte black A4 certificate frames',
+      roomLink: './index.html#alcove',
+      cam: { yaw: 0.44, pitch: 0.16, dist: 2.15 }
+    },
+    {
+      id: 'ACC-11', zone: 'media', zoneLabel: 'Entry · Phase 5', source: 'Carpenter / Ready-Made',
+      name: 'Slim Walnut & Charcoal 3-Tier Entry Shoe Cabinet',
+      placement: 'SE South Wall Flush to Fluted Wainscoting (X: 2.09–2.95 m)', qty: '1',
+      w: 86, d: 20, h: 82,
+      dimNote: 'Ultra-slim 20 cm depth sits strictly at Z = 3.04–3.24 m, giving 100% clearance for the inward-swinging carved entry door while storing 6–9 pairs of slides, clogs & sneakers!',
+      summary: 'Slim 3-tier tilt-out charcoal entryway shoe cabinet topped with a warm walnut drop-zone tray for keys and reed diffuser, cleanly framing Access\'s silver cross above.',
+      colors: [
+        { name: 'Matte Charcoal Laminate', hex: '#282B31', role: 'Slim carcass & 3 tilt-out doors' },
+        { name: 'Warm American Walnut Satin', hex: '#6E472F', role: '28 mm top drop-zone slab' },
+        { name: 'Matte Black Edge Pulls', hex: '#14161A', role: '3× slim recessed pulls' }
+      ],
+      material: '18 mm moisture-resistant matte charcoal MDF/HDF carcass with 3 narrow tilt-out shoe compartments (plastic/steel pivoting drums) and a 28 mm walnut top shelf; wall-anchored at top rear.',
+      notes: [
+        'Depth MUST stay ≤ 20 cm so the carved wooden entry door swings open unobstructed.',
+        'Eliminates all loose slippers lined across the SE floor and gives an immediate landing spot for keys & cologne.'
+      ],
+      keywords: 'slim 20cm deep 3 tier tilt out shoe cabinet charcoal matte black walnut top modern entryway',
+      roomLink: './index.html#entry',
+      cam: { yaw: 0.56, pitch: 0.24, dist: 1.58 }
+    },
+    {
+      id: 'ACC-12', zone: 'alcove', zoneLabel: 'Finish · Phases 1 & 5', source: 'Hardware & Decor Buy',
+      name: 'Matte-Black Wardrobe Pulls (×6), Flush LED Rings (×2) & Snake Plant',
+      placement: 'Alcove Wardrobe, Both Ceilings & SE Curtain Corner', qty: 'Bundle',
+      w: 96, d: 36, h: 92,
+      dimNote: '6× Matte-black wardrobe bar pulls (3× 42 cm lower + 3× 22 cm upper), 2× 36 cm matte-black flush LED ceiling rings, matte-black door lever, and 1× 92 cm tall potted Snake Plant.',
+      summary: 'High-leverage finishing bundle tying the whole room together: black hardware on the kept walnut wardrobe & entry door, sleek ceiling LED rings complementing the kept black-gold ceiling fan, and architectural greenery.',
+      colors: [
+        { name: 'Matte Black Hardware & Planter', hex: '#16181C', role: 'Pulls, ceiling rings & pot' },
+        { name: 'Warm 3000K Ceiling Ring', hex: '#FFF2DC', role: 'Clean glare-free overhead light' },
+        { name: 'Deep Sansevieria Green', hex: '#2F5E34', role: 'Low-maintenance snake plant' }
+      ],
+      material: 'Solid anodized aluminum matte-black bar handles, 24W matte-black flush LED ceiling drums (3000K–4000K switchable), matte-black ceramic/fiberstone cylindrical planter (Ø 24 × 34 cm) with live or realistic Snake Plant.',
+      notes: [
+        'Keep Access\'s existing matte-black & gold ceiling fan — it already matches the new dark-modern hardware and warm lighting!',
+        'Snake Plant thrives indoors with low light and minimal watering beside the South window.'
+      ],
+      keywords: 'matte black wardrobe bar pulls 400mm flush mount matte black LED ceiling light 36cm potted snake plant black planter',
+      roomLink: './index.html#wardrobe',
+      cam: { yaw: 0.52, pitch: 0.24, dist: 1.65 }
+    }
+  ];
+
+  const state = {
+    activeId: ITEMS[0].id, filterZone: 'all', search: '',
+    autoSpin: true, showDims: true, daylight: false, activeAng: 'hero',
+    yaw: ITEMS[0].cam.yaw, pitch: ITEMS[0].cam.pitch, dist: ITEMS[0].cam.dist,
+    goalYaw: ITEMS[0].cam.yaw, goalPitch: ITEMS[0].cam.pitch, goalDist: ITEMS[0].cam.dist,
+    target: [0, 0.5, 0]
+  };
+
+  // Minimal Matrix Math
+  const M4 = {
+    identity() { const m=new Float32Array(16); m[0]=m[5]=m[10]=m[15]=1; return m; },
+    multiply(a,b) { const o=new Float32Array(16); for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]; return o; },
+    perspective(fovy,a,n,f) { const k=1/Math.tan(fovy*0.5),nf=1/(n-f),m=new Float32Array(16); m[0]=k/a;m[5]=k;m[10]=(f+n)*nf;m[11]=-1;m[14]=2*f*n*nf; return m; },
+    lookAt(e,t,u) {
+      let zx=e[0]-t[0],zy=e[1]-t[1],zz=e[2]-t[2],l=Math.hypot(zx,zy,zz)||1; zx/=l;zy/=l;zz/=l;
+      let xx=u[1]*zz-u[2]*zy,xy=u[2]*zx-u[0]*zz,xz=u[0]*zy-u[1]*zx; l=Math.hypot(xx,xy,xz)||1; xx/=l;xy/=l;xz/=l;
+      const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx,m=new Float32Array(16);
+      m[0]=xx;m[1]=yx;m[2]=zx;m[4]=xy;m[5]=yy;m[6]=zy;m[8]=xz;m[9]=yz;m[10]=zz;
+      m[12]=-(xx*e[0]+xy*e[1]+xz*e[2]);m[13]=-(yx*e[0]+yy*e[1]+yz*e[2]);m[14]=-(zx*e[0]+zy*e[1]+zz*e[2]);m[15]=1; return m;
+    },
+    compose(tx,ty,tz,rx,ry,rz,sx,sy,sz) {
+      let m=M4.identity(); m[12]=tx;m[13]=ty;m[14]=tz;
+      if(ry)m=M4.multiply(m,M4.rotY(ry)); if(rx)m=M4.multiply(m,M4.rotX(rx)); if(rz)m=M4.multiply(m,M4.rotZ(rz));
+      if(sx!==1||sy!==1||sz!==1){const s=M4.identity();s[0]=sx;s[5]=sy;s[10]=sz;m=M4.multiply(m,s);} return m;
+    },
+    rotX(a){const m=M4.identity(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m;},
+    rotY(a){const m=M4.identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;},
+    rotZ(a){const m=M4.identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m;},
+    normalMat3(m){
+      const a00=m[0],a01=m[1],a02=m[2],a10=m[4],a11=m[5],a12=m[6],a20=m[8],a21=m[9],a22=m[10];
+      const b01=a22*a11-a12*a21,b11=-a22*a10+a12*a20,b21=a21*a10-a11*a20;
+      let d=a00*b01+a01*b11+a02*b21; if(Math.abs(d)<1e-8)d=1; d=1/d;
+      return new Float32Array([b01*d,(-a22*a01+a02*a21)*d,(a12*a01-a02*a11)*d, b11*d,(a22*a00-a02*a20)*d,(-a12*a00+a02*a10)*d, b21*d,(-a21*a00+a01*a20)*d,(a11*a00-a01*a10)*d]);
+    },
+    project(p,vp,w,h){
+      const cx=vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12],cy=vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13],cz=vp[2]*p[0]+vp[6]*p[1]+vp[10]*p[2]+vp[14],cw=vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15];
+      if(cw<=0.05)return null; const nx=cx/cw,ny=cy/cw,nz=cz/cw; if(nz<-1||nz>1)return null;
+      return { x:(nx*0.5+0.5)*w, y:(1-(ny*0.5+0.5))*h };
+    }
+  };
+
+  // WebGL Turntable Engine
+  const VS = `attribute vec3 aPos; attribute vec3 aNorm; attribute vec2 aUV; uniform mat4 uModel; uniform mat4 uVP; uniform mat3 uNormMat; uniform vec2 uUVScale; varying vec3 vWP; varying vec3 vN; varying vec2 vUV; void main(){ vec4 wp=uModel*vec4(aPos,1.0); vWP=wp.xyz; vN=normalize(uNormMat*aNorm); vUV=aUV*uUVScale; gl_Position=uVP*wp; }`;
+  const FS = `precision mediump float; varying vec3 vWP; varying vec3 vN; varying vec2 vUV; uniform sampler2D uTex; uniform float uUseTex; uniform vec4 uColor; uniform vec3 uEmissive; uniform float uShininess; uniform float uSpec; uniform vec3 uCamPos; uniform vec3 uKeyDir; uniform vec3 uKeyCol; uniform vec3 uFillDir; uniform vec3 uFillCol; uniform vec3 uAmbCol; void main(){ vec4 tc=uUseTex>0.5?texture2D(uTex,vUV):vec4(1.0); vec3 base=uColor.rgb*tc.rgb; float a=uColor.a*tc.a; if(a<0.01)discard; vec3 N=normalize(vN),V=normalize(uCamPos-vWP); vec3 Lk=normalize(uKeyDir),Lf=normalize(uFillDir); float dk=max(dot(N,Lk),0.0),df=max(dot(N,Lf),0.0); float sk=pow(max(dot(N,normalize(Lk+V)),0.0),uShininess)*uSpec*step(0.01,dk); float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.22; vec3 lit=base*(uAmbCol+uKeyCol*dk+uFillCol*df)+uKeyCol*sk+vec3(0.35,0.32,0.28)*rim+uEmissive; lit=lit/(vec3(1.0)+lit*0.16); gl_FragColor=vec4(lit,a); }`;
+
+  const glCanvas = document.getElementById('glCanvas'), dimCanvas = document.getElementById('dimCanvas');
+  const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+  let prog, locs, geos, texs, currentVP = M4.identity(), opaqueQ = [], alphaQ = [], currentBounds = { w: 1, d: 1, h: 1 };
+
+  function buildGeo(pos,norm,uv,idx){
+    const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);
+    const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(norm),gl.STATIC_DRAW);
+    const ub=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uv),gl.STATIC_DRAW);
+    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+    return {pb,nb,ub,ib,count:idx.length};
+  }
+  function makeBox(){ const p=[-0.5,-0.5,0.5,0.5,-0.5,0.5,0.5,0.5,0.5,-0.5,0.5,0.5, 0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,0.5,-0.5,0.5,0.5,-0.5, 0.5,-0.5,0.5,0.5,-0.5,-0.5,0.5,0.5,-0.5,0.5,0.5,0.5, -0.5,-0.5,-0.5,-0.5,-0.5,0.5,-0.5,0.5,0.5,-0.5,0.5,-0.5, -0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,-0.5,-0.5,0.5,-0.5, -0.5,-0.5,-0.5,0.5,-0.5,-0.5,0.5,-0.5,0.5,-0.5,-0.5,0.5]; const n=[0,0,1,0,0,1,0,0,1,0,0,1, 0,0,-1,0,0,-1,0,0,-1,0,0,-1, 1,0,0,1,0,0,1,0,0,1,0,0, -1,0,0,-1,0,0,-1,0,0,-1,0,0, 0,1,0,0,1,0,0,1,0,0,1,0, 0,-1,0,0,-1,0,0,-1,0,0,-1,0]; const u=[],i=[]; for(let f=0;f<6;f++){u.push(0,1,1,1,1,0,0,0);const o=f*4;i.push(o,o+1,o+2,o,o+2,o+3);} return buildGeo(p,n,u,i); }
+  function makeCyl(s=20){ const p=[],n=[],u=[],i=[]; for(let k=0;k<=s;k++){const t=k/s,a=t*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);p.push(c*0.5,-0.5,sn*0.5,c*0.5,0.5,sn*0.5);n.push(c,0,sn,c,0,sn);u.push(t,1,t,0);} for(let k=0;k<s;k++){const o=k*2;i.push(o,o+1,o+3,o,o+3,o+2);} const tc=p.length/3;p.push(0,0.5,0);n.push(0,1,0);u.push(0.5,0.5); for(let k=0;k<=s;k++){const a=(k/s)*Math.PI*2;p.push(Math.cos(a)*0.5,0.5,Math.sin(a)*0.5);n.push(0,1,0);u.push(0.5,0.5);} for(let k=0;k<s;k++)i.push(tc,tc+2+k,tc+1+k); const bc=p.length/3;p.push(0,-0.5,0);n.push(0,-1,0);u.push(0.5,0.5); for(let k=0;k<=s;k++){const a=(k/s)*Math.PI*2;p.push(Math.cos(a)*0.5,-0.5,Math.sin(a)*0.5);n.push(0,-1,0);u.push(0.5,0.5);} for(let k=0;k<s;k++)i.push(bc,bc+1+k,bc+2+k); return buildGeo(p,n,u,i); }
+  function makeSph(la=12,lo=18){ const p=[],n=[],u=[],i=[]; for(let y=0;y<=la;y++){const v=y/la,ph=v*Math.PI;for(let x=0;x<=lo;x++){const uu=x/lo,th=uu*Math.PI*2,nx=Math.sin(ph)*Math.cos(th),ny=Math.cos(ph),nz=Math.sin(ph)*Math.sin(th);p.push(nx*0.5,ny*0.5,nz*0.5);n.push(nx,ny,nz);u.push(uu,v);}} for(let y=0;y<la;y++)for(let x=0;x<lo;x++){const a=y*(lo+1)+x,b=a+lo+1;i.push(a,a+1,b,b,a+1,b+1);} return buildGeo(p,n,u,i); }
+
+  function mkTex(w,h,fn,clamp=true){
+    const c=document.createElement('canvas'); c.width=w; c.height=h; fn(c.getContext('2d'),w,h);
+    const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    const wr=clamp?gl.CLAMP_TO_EDGE:gl.REPEAT; gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr); return t;
+  }
+
+  function initGL(){
+    if (!gl) return false;
+    const comp=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;};
+    prog=gl.createProgram(); gl.attachShader(prog,comp(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,comp(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); gl.useProgram(prog);
+    locs={ aPos:gl.getAttribLocation(prog,'aPos'), aNorm:gl.getAttribLocation(prog,'aNorm'), aUV:gl.getAttribLocation(prog,'aUV'), uModel:gl.getUniformLocation(prog,'uModel'), uVP:gl.getUniformLocation(prog,'uVP'), uNormMat:gl.getUniformLocation(prog,'uNormMat'), uUVScale:gl.getUniformLocation(prog,'uUVScale'), uTex:gl.getUniformLocation(prog,'uTex'), uUseTex:gl.getUniformLocation(prog,'uUseTex'), uColor:gl.getUniformLocation(prog,'uColor'), uEmissive:gl.getUniformLocation(prog,'uEmissive'), uShininess:gl.getUniformLocation(prog,'uShininess'), uSpec:gl.getUniformLocation(prog,'uSpec'), uCamPos:gl.getUniformLocation(prog,'uCamPos'), uKeyDir:gl.getUniformLocation(prog,'uKeyDir'), uKeyCol:gl.getUniformLocation(prog,'uKeyCol'), uFillDir:gl.getUniformLocation(prog,'uFillDir'), uFillCol:gl.getUniformLocation(prog,'uFillCol'), uAmbCol:gl.getUniformLocation(prog,'uAmbCol') };
+    geos={ box:makeBox(), cyl:makeCyl(22), sphere:makeSph(12,18) };
+    texs={
+      walnut: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#6c452d';ctx.fillRect(0,0,w,h); for(let y=0;y<h;y+=4){ctx.fillStyle=y%8===0?'rgba(40,20,10,0.18)':'rgba(170,115,75,0.12)';ctx.fillRect(0,y,w,3);} }),
+      fluted: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#222429';ctx.fillRect(0,0,w,h); const pw=w/10; for(let i=0;i<10;i++){const g=ctx.createLinearGradient(i*pw,0,(i+1)*pw,0);g.addColorStop(0,'#1b1d22');g.addColorStop(0.45,'#424650');g.addColorStop(1,'#191b20');ctx.fillStyle=g;ctx.fillRect(i*pw+1,0,pw-2,h);} }),
+      marble: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#f1f2f4';ctx.fillRect(0,0,w,h); ctx.strokeStyle='rgba(75,80,88,0.55)';ctx.lineWidth=3.5; for(let v=0;v<8;v++){ctx.beginPath();let x=(v*47)%w;ctx.moveTo(x,0);for(let s=1;s<=5;s++){x+=Math.sin(v+s)*22-12;ctx.lineTo(x,(s/5)*h);}ctx.stroke();} }),
+      rug: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#403e42';ctx.fillRect(0,0,w,h); for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=8){ctx.fillStyle=(x+y)%16===0?'#6a645d':'#333237';ctx.fillRect(x,y,6,3);} ctx.strokeStyle='#c8bca9';ctx.lineWidth=6;ctx.strokeRect(10,10,w-20,h-20); }),
+      linen: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#282b32';ctx.fillRect(0,0,w,h); for(let x=0;x<w;x+=24){const g=ctx.createLinearGradient(x,0,x+24,0);g.addColorStop(0,'rgba(0,0,0,0.32)');g.addColorStop(0.45,'rgba(255,255,255,0.08)');g.addColorStop(1,'rgba(0,0,0,0.28)');ctx.fillStyle=g;ctx.fillRect(x,0,24,h);} }),
+      sheer: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#d6d4cf';ctx.fillRect(0,0,w,h); for(let x=0;x<w;x+=18){ctx.fillStyle='rgba(255,255,255,0.20)';ctx.fillRect(x+6,0,6,h);} }),
+      zebra: mkTex(256,512,(ctx,w,h)=>{ for(let i=0;i<12;i++){const sh=h/12;ctx.fillStyle='#25282f';ctx.fillRect(0,i*sh,w,sh*0.48);ctx.fillStyle='#e8ecf2';ctx.fillRect(0,i*sh+sh*0.48,w,sh*0.52);} }),
+      mirror: mkTex(256,512,(ctx,w,h)=>{ const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#6e7684');g.addColorStop(0.35,'#a4adb8');g.addColorStop(0.65,'#5b6370');g.addColorStop(1,'#464d59');ctx.fillStyle=g;ctx.fillRect(0,0,w,h); }),
+      cert: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#141518';ctx.fillRect(0,0,w,h); ctx.fillStyle='#f2f1ec';ctx.fillRect(24,22,w-48,h-44); ctx.strokeStyle='#9a7b3f';ctx.lineWidth=3;ctx.strokeRect(34,32,w-68,h-64); ctx.fillStyle='#1e2430';ctx.fillRect(62,58,w-124,14); ctx.fillStyle='#b68a36';ctx.beginPath();ctx.arc(w/2,174,18,0,Math.PI*2);ctx.fill(); }),
+      grid: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#14171d';ctx.fillRect(0,0,w,h); ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=2;ctx.strokeRect(1,1,w-2,h-2); }, false)
+    };
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    return true;
+  }
+
+  function pushM(o){ if(o.transparent) alphaQ.push(o); else opaqueQ.push(o); }
+  function box(x,y,z,w,h,d,col,e={}){ pushM({ geo:geos.box, model:M4.compose(x,y,z,e.rx||0,e.ry||0,e.rz||0,w,h,d), color:col, tex:e.tex||null, uvScale:e.uvScale||[1,1], emissive:e.emissive||[0,0,0], shininess:e.shininess||28, spec:e.spec||0.15, transparent:!!e.transparent }); }
+  function cyl(x,y,z,dx,h,dz,col,e={}){ pushM({ geo:geos.cyl, model:M4.compose(x,y,z,e.rx||0,e.ry||0,e.rz||0,dx,h,dz||dx), color:col, tex:e.tex||null, uvScale:[1,1], emissive:e.emissive||[0,0,0], shininess:e.shininess||36, spec:e.spec||0.22, transparent:!!e.transparent }); }
+  function sph(x,y,z,sx,sy,sz,col,e={}){ pushM({ geo:geos.sphere, model:M4.compose(x,y,z,e.rx||0,e.ry||0,e.rz||0,sx,sy,sz), color:col, tex:null, uvScale:[1,1], emissive:e.emissive||[0,0,0], shininess:e.shininess||24, spec:e.spec||0.14, transparent:!!e.transparent }); }
+
+  function buildItemModel(item) {
+    opaqueQ = []; alphaQ = [];
+    const W = item.w / 100, D = item.d / 100, H = item.h / 100;
+    currentBounds = { w: W, d: D, h: H };
+    const pad = Math.max(W, D) * 1.45 + 0.45;
+    box(0, -0.02, 0, pad, 0.04, pad, [0.9,0.92,0.95,1], { tex:texs.grid, uvScale:[8,8], shininess:10, spec:0.04 });
+
+    const blk = [0.11,0.12,0.14,1], warmLed = [1.3,0.76,0.30];
+
+    switch (item.id) {
+      case 'ACC-01': // Vertical-Fluted Headboard + LED Halo
+        box(0, H/2, -0.028, W+0.06, H+0.06, 0.012, [1,0.74,0.36,1], { emissive:warmLed });
+        box(0, H/2, 0.015, W, H, 0.075, [1,1,1,1], { tex:texs.fluted, shininess:12, spec:0.06 });
+        break;
+      case 'ACC-02': // Floating Walnut Bedside Shelf + Mushroom Lamp
+        box(0, 0.07, 0, W, 0.14, D, [1,1,1,1], { tex:texs.walnut, shininess:44, spec:0.24 });
+        box(0, 0.07, D/2+0.008, 0.14, 0.016, 0.014, blk);
+        cyl(0, 0.20, 0, 0.09, 0.12, 0.09, [0.94,0.90,0.84,1], { emissive:[0.55,0.38,0.20] });
+        sph(0, 0.30, 0, 0.22, 0.13, 0.22, [0.98,0.92,0.84,1], { emissive:[0.95,0.66,0.34] });
+        break;
+      case 'ACC-03': // Backlit Dressing Mirror + 3 Matte-Black Pegs
+        box(-0.08, H/2, -0.018, W+0.05, H+0.05, 0.010, [1,0.74,0.36,1], { emissive:warmLed });
+        box(-0.08, H/2, 0.005, W, H, 0.026, blk, { shininess:60, spec:0.35 });
+        box(-0.08, H/2, 0.020, W-0.06, H-0.06, 0.008, [1,1,1,1], { tex:texs.mirror, shininess:95, spec:0.70 });
+        for (let i=0;i<3;i++) cyl(W/2+0.06, 1.30-i*0.14, 0.03, 0.038, 0.065, 0.038, blk, { rx:Math.PI/2 });
+        break;
+      case 'ACC-04': // Woven Charcoal-Oatmeal Area Rug
+        box(0, 0.01, 0, W, 0.018, D, [1,1,1,1], { tex:texs.rug, shininess:8, spec:0.03 });
+        break;
+      case 'ACC-05': // Floor-to-Ceiling Charcoal Linen + Smoke Sheers
+        box(0, H-0.02, 0, W, 0.036, 0.10, blk);
+        box(0, H/2-0.01, -0.02, W*0.86, H-0.04, 0.024, [1,1,1,1], { tex:texs.sheer });
+        box(-W*0.38, H/2-0.01, 0.03, W*0.24, H-0.04, 0.055, [1,1,1,1], { tex:texs.linen });
+        box( W*0.38, H/2-0.01, 0.03, W*0.24, H-0.04, 0.055, [1,1,1,1], { tex:texs.linen });
+        break;
+      case 'ACC-06': // Inside-Mount Zebra Roller Blind
+        box(0, H-0.025, 0, W, 0.055, 0.06, blk);
+        box(0, H/2-0.02, 0, W-0.02, H-0.08, 0.016, [1,1,1,1], { tex:texs.zebra });
+        box(0, 0.015, 0, W-0.01, 0.024, 0.024, blk);
+        break;
+      case 'ACC-07': // TV Wall Glow-Up Kit (Halo + Soundbar + Baskets + Ceramic Vase)
+        box(0, 0.72, -0.10, 1.38, 0.92, 0.010, [1,0.74,0.36,1], { emissive:warmLed });
+        box(0, 0.72, -0.08, 1.32, 0.86, 0.024, [1,1,1,1], { tex:texs.marble, shininess:70, spec:0.35 });
+        box(0, 0.72, -0.04, 0.94, 0.52, 0.032, blk);
+        box(0, 0.18, 0.02, W, 0.34, D, [1,1,1,1], { tex:texs.marble });
+        box(0, 0.005, 0.00, W-0.08, 0.012, 0.04, [1,0.74,0.36,1], { emissive:warmLed });
+        box(-0.04, 0.39, 0.04, 0.80, 0.062, 0.095, blk);
+        box(-0.20, 0.10, 0.04, 0.32, 0.125, 0.24, [0.22,0.24,0.28,1]);
+        box( 0.18, 0.10, 0.04, 0.32, 0.125, 0.24, [0.22,0.24,0.28,1]);
+        cyl(0.58, 0.45, 0.04, 0.095, 0.19, 0.095, blk);
+        sph(0.58, 0.64, 0.04, 0.14, 0.18, 0.12, [0.78,0.72,0.62,1]);
+        break;
+      case 'ACC-08': // Pair of Matte-Black Up-Down Linear Wall Sconces
+        for (const sx of [-0.16, 0.16]) {
+          box(sx, H/2, 0, 0.06, H, 0.075, blk, { shininess:68, spec:0.40 });
+          box(sx, H+0.006, 0, 0.048, 0.016, 0.052, [1,0.82,0.52,1], { emissive:warmLed });
+          box(sx, -0.004, 0, 0.048, 0.016, 0.052, [1,0.82,0.52,1], { emissive:warmLed });
+        }
+        break;
+      case 'ACC-09': // 150x56x75cm Walnut & Black Steel Executive Desk
+        box(0, H-0.019, 0, W, 0.038, D, [1,1,1,1], { tex:texs.walnut, shininess:50, spec:0.26 });
+        for (const lx of [-W/2+0.10, W/2-0.10]) {
+          box(lx, H/2-0.02, 0, 0.052, H-0.04, 0.052, blk);
+          box(lx, 0.016, 0, 0.06, 0.032, D-0.06, blk);
+          box(lx, H-0.052, 0, 0.06, 0.03, D-0.08, blk);
+        }
+        box(0, H-0.10, -D/2+0.10, W-0.22, 0.075, 0.09, blk);
+        box(0, H+0.003, 0.04, 0.84, 0.005, 0.36, [0.16,0.17,0.20,1]);
+        break;
+      case 'ACC-10': // 2-Row Walnut Shelves + Charcoal Cubes + 3 Award Frames
+        box(0, 0.16, 0, W, 0.036, D, [1,1,1,1], { tex:texs.walnut, shininess:46, spec:0.24 });
+        box(0, 0.136, -0.05, W-0.08, 0.010, 0.022, [1,0.74,0.36,1], { emissive:warmLed });
+        [[0.72,0.34,0.22,1],[0.20,0.26,0.36,1],[0.82,0.78,0.72,1],[0.16,0.18,0.22,1]].forEach((c,i)=>box(-0.46+i*0.055, 0.28, 0, 0.04, 0.20+(i%2)*0.03, 0.16, c));
+        box(0, 0.56, 0, W, 0.036, D, [1,1,1,1], { tex:texs.walnut, shininess:46, spec:0.24 });
+        for (const cx of [-0.42, 0, 0.42]) {
+          box(cx, 0.70, 0, 0.28, 0.24, 0.20, [0.22,0.24,0.28,1]);
+          box(cx, 0.70, 0.104, 0.08, 0.022, 0.008, [0.76,0.60,0.36,1]);
+          box(cx, 1.06, -D/2+0.01, 0.26, 0.32, 0.018, [1,1,1,1], { tex:texs.cert });
+        }
+        break;
+      case 'ACC-11': // Slim 86x20x82cm Walnut & Charcoal 3-Tier Shoe Cabinet
+        box(0, H/2-0.01, 0, W, H-0.028, D, [0.18,0.20,0.23,1], { shininess:28, spec:0.14 });
+        box(0, H-0.014, 0, W+0.02, 0.028, D+0.01, [1,1,1,1], { tex:texs.walnut, shininess:48, spec:0.24 });
+        for (const dy of [0.16, 0.42, 0.67]) {
+          box(0, dy, D/2+0.006, W-0.06, 0.22, 0.016, [0.22,0.24,0.28,1]);
+          box(0, dy+0.07, D/2+0.018, 0.18, 0.014, 0.014, blk);
+        }
+        break;
+      case 'ACC-12': // Matte-Black Pulls + Flush Ceiling LED Rings + Potted Snake Plant
+        // Left: Tall Snake Plant
+        cyl(-0.28, 0.17, 0, 0.24, 0.34, 0.24, [0.17,0.18,0.21,1]);
+        for (const [ox,oz,bh,t] of [[-0.04,0.02,0.52,0.08],[-0.01,-0.03,0.62,-0.05],[0.03,0.03,0.58,0.06],[0.05,-0.02,0.46,-0.10]]) {
+          box(-0.28+ox, 0.34+bh/2, oz, 0.048, bh, 0.010, [0.22,0.46,0.24,1], { ry:ox*12, rz:t });
+        }
+        // Center: Flush Matte-Black LED Ceiling Ring
+        cyl(0.08, 0.18, 0, 0.34, 0.045, 0.34, blk, { rx:Math.PI/2 });
+        cyl(0.08, 0.18, 0.026, 0.29, 0.012, 0.29, [1,0.95,0.86,1], { rx:Math.PI/2, emissive:[0.9,0.82,0.68] });
+        // Right: Matte-Black Wardrobe Bar Pulls
+        for (let i=0; i<3; i++) box(0.36+i*0.055, 0.24, 0, 0.018, 0.42, 0.024, blk, { shininess:85, spec:0.55 });
+        break;
+    }
+    state.target = [0, Math.max(0.16, H * 0.48), 0];
+  }
+
+  function drawQueue(list){
+    let lg=null;
+    for(const m of list){
+      if(m.geo!==lg){
+        lg=m.geo;
+        gl.bindBuffer(gl.ARRAY_BUFFER,m.geo.pb);gl.enableVertexAttribArray(locs.aPos);gl.vertexAttribPointer(locs.aPos,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,m.geo.nb);gl.enableVertexAttribArray(locs.aNorm);gl.vertexAttribPointer(locs.aNorm,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,m.geo.ub);gl.enableVertexAttribArray(locs.aUV);gl.vertexAttribPointer(locs.aUV,2,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.geo.ib);
+      }
+      gl.uniformMatrix4fv(locs.uModel,false,m.model); gl.uniformMatrix3fv(locs.uNormMat,false,M4.normalMat3(m.model));
+      gl.uniform2fv(locs.uUVScale,m.uvScale); gl.uniform4fv(locs.uColor,m.color); gl.uniform3fv(locs.uEmissive,m.emissive);
+      gl.uniform1f(locs.uShininess,m.shininess); gl.uniform1f(locs.uSpec,m.spec);
+      if(m.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1i(locs.uTex,0);gl.uniform1f(locs.uUseTex,1);}else gl.uniform1f(locs.uUseTex,0);
+      gl.drawElements(gl.TRIANGLES,m.geo.count,gl.UNSIGNED_SHORT,0);
+    }
+  }
+
+  function drawDims(w,h,item){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    if(dimCanvas.width!==Math.round(w*dpr)||dimCanvas.height!==Math.round(h*dpr)){dimCanvas.width=Math.round(w*dpr);dimCanvas.height=Math.round(h*dpr);}
+    const ctx=dimCanvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    if(!state.showDims) return;
+    const {w:W,d:D,h:H}=currentBounds, pad=Math.max(0.06,Math.min(0.18,Math.max(W,D)*0.08));
+    const line=(p1,p2,lbl,col)=>{
+      const a=M4.project(p1,currentVP,w,h),b=M4.project(p2,currentVP,w,h); if(!a||!b)return;
+      ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.setLineDash([4,3]);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=col; ctx.beginPath(); ctx.arc(a.x,a.y,3.2,0,Math.PI*2); ctx.arc(b.x,b.y,3.2,0,Math.PI*2); ctx.fill();
+      const mx=(a.x+b.x)/2,my=(a.y+b.y)/2; ctx.font='600 11px ui-monospace,monospace'; const tw=ctx.measureText(lbl).width+12;
+      ctx.fillStyle='rgba(15,17,21,0.88)'; ctx.strokeStyle=col; ctx.lineWidth=1.1;
+      ctx.beginPath(); ctx.roundRect(mx-tw/2,my-10,tw,20,5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#f8fafc'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(lbl,mx,my+0.5); ctx.restore();
+    };
+    line([-W/2,0.01,D/2+pad],[W/2,0.01,D/2+pad],`W: ${item.w} cm`,'#f59e0b');
+    line([W/2+pad,0.01,-D/2],[W/2+pad,0.01,D/2],`D: ${item.d} cm`,'#38bdf8');
+    line([W/2+pad,0,-D/2-pad*0.4],[W/2+pad,H,-D/2-pad*0.4],`H: ${item.h} cm`,'#4ade80');
+  }
+
+  function render(dt){
+    if(!gl)return; const dpr=Math.min(window.devicePixelRatio||1,2),w=glCanvas.clientWidth,h=glCanvas.clientHeight; if(w<2||h<2)return;
+    if(glCanvas.width!==Math.round(w*dpr)||glCanvas.height!==Math.round(h*dpr)){glCanvas.width=Math.round(w*dpr);glCanvas.height=Math.round(h*dpr);}
+    gl.viewport(0,0,glCanvas.width,glCanvas.height);
+    if(state.autoSpin&&!drag) state.goalYaw += dt*0.32;
+    const k=Math.min(1,dt*7.5); state.yaw+=(state.goalYaw-state.yaw)*k; state.pitch+=(state.goalPitch-state.pitch)*k; state.dist+=(state.goalDist-state.dist)*k;
+    const cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);
+    const cam=[state.target[0]+state.dist*cp*Math.sin(state.yaw), state.target[1]+state.dist*sp, state.target[2]+state.dist*cp*Math.cos(state.yaw)];
+    currentVP=M4.multiply(M4.perspective(42*Math.PI/180,w/h,0.05,35), M4.lookAt(cam,state.target,[0,1,0]));
+    gl.clearColor(state.daylight?0.16:0.07, state.daylight?0.17:0.08, state.daylight?0.20:0.10, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prog); gl.uniformMatrix4fv(locs.uVP,false,currentVP); gl.uniform3fv(locs.uCamPos,cam);
+    if(state.daylight){
+      gl.uniform3fv(locs.uKeyDir,[0.55,0.78,0.55]);gl.uniform3fv(locs.uKeyCol,[0.95,0.94,0.92]);
+      gl.uniform3fv(locs.uFillDir,[-0.7,0.4,0.4]);gl.uniform3fv(locs.uFillCol,[0.48,0.50,0.54]);gl.uniform3fv(locs.uAmbCol,[0.52,0.52,0.54]);
+    }else{
+      gl.uniform3fv(locs.uKeyDir,[0.52,0.72,0.62]);gl.uniform3fv(locs.uKeyCol,[0.96,0.88,0.78]);
+      gl.uniform3fv(locs.uFillDir,[-0.7,0.35,0.4]);gl.uniform3fv(locs.uFillCol,[0.34,0.40,0.48]);gl.uniform3fv(locs.uAmbCol,[0.38,0.38,0.40]);
+    }
+    gl.disable(gl.BLEND); gl.depthMask(true); drawQueue(opaqueQ);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); drawQueue(alphaQ);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+    drawDims(w,h,getActive());
+  }
+
+  const getFiltered = () => {
+    const q = state.search.trim().toLowerCase();
+    return ITEMS.filter(it => (state.filterZone==='all'||it.zone===state.filterZone) && (!q || (it.id+' '+it.name+' '+it.summary+' '+it.material+' '+it.keywords).toLowerCase().includes(q)));
+  };
+  const getActive = () => ITEMS.find(x=>x.id===state.activeId) || ITEMS[0];
+  const cmToIn = (cm) => (cm / 2.54).toFixed(1) + ' in';
+
+  function renderList(){
+    const el=document.getElementById('itemList'), list=getFiltered(); el.innerHTML='';
+    if(!list.length){ el.innerHTML='<div class="p-4 text-xs text-center text-[var(--muted-foreground)]">No items match that search.</div>'; return; }
+    for(const it of list){
+      const on=it.id===state.activeId, btn=document.createElement('button');
+      btn.className=`w-full text-left p-2.5 rounded-xl border transition-colors ${on?'bg-[var(--background)] border-[var(--primary)]':'border-transparent hover:bg-[var(--background)]/70 hover:border-[var(--border)]'}`;
+      const dots=it.colors.slice(0,4).map(c=>`<span class="w-3 h-3 rounded-full border border-white/25 inline-block" style="background:${c.hex}" title="${c.name}"></span>`).join('');
+      btn.innerHTML=`<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono font-bold ${on?'text-[var(--primary)]':'text-[var(--muted-foreground)]'}">${it.id} · ${it.zoneLabel}</span><div class="flex items-center gap-1">${dots}</div></div><div class="text-xs font-semibold mt-0.5 leading-snug">${it.name}</div><div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">${it.w} × ${it.d} × ${it.h} cm</div>`;
+      btn.addEventListener('click',()=>{ selectItem(it.id); if(window.innerWidth<1024) document.getElementById('catalogDrawer').classList.add('hidden'); });
+      el.appendChild(btn);
+    }
+  }
+
+  function selectItem(id){
+    const it=ITEMS.find(x=>x.id===id)||ITEMS[0]; state.activeId=it.id; history.replaceState(null,'','#'+it.id);
+    buildItemModel(it);
+    state.yaw=state.goalYaw=it.cam.yaw; state.pitch=state.goalPitch=it.cam.pitch; state.dist=state.goalDist=it.cam.dist; state.activeAng='hero';
+    const idx=ITEMS.indexOf(it);
+    document.getElementById('lblIndex').textContent=`${idx+1} / ${ITEMS.length}`;
+    document.getElementById('stageCode').textContent=it.id; document.getElementById('stageZone').textContent=it.zoneLabel; document.getElementById('stageSource').textContent=it.source;
+    document.getElementById('spCode').textContent=`${it.id} · ${it.source}`; document.getElementById('spPlacement').textContent=it.placement;
+    document.getElementById('spName').textContent=it.name; document.getElementById('spSummary').textContent=it.summary; document.getElementById('spQty').textContent=`Qty: ${it.qty}`;
+    document.getElementById('spWcm').textContent=`${it.w} cm`; document.getElementById('spWin').textContent=cmToIn(it.w);
+    document.getElementById('spDcm').textContent=`${it.d} cm`; document.getElementById('spDin').textContent=cmToIn(it.d);
+    document.getElementById('spHcm').textContent=`${it.h} cm`; document.getElementById('spHin').textContent=cmToIn(it.h);
+    document.getElementById('spDimNote').textContent=it.dimNote; document.getElementById('spMaterial').textContent=it.material;
+    document.getElementById('spKeywords').textContent=it.keywords; document.getElementById('spRoomLink').href=it.roomLink;
+    document.getElementById('spColors').innerHTML=it.colors.map(c=>`<div class="flex items-center gap-2.5 p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><span class="w-7 h-7 rounded-md border border-white/20 shrink-0" style="background:${c.hex}"></span><div class="min-w-0 flex-1"><div class="text-xs font-medium leading-tight flex items-center justify-between gap-2"><span class="truncate">${c.name}</span><span class="font-mono text-[10px] text-[var(--muted-foreground)] shrink-0">${c.hex}</span></div><div class="text-[11px] text-[var(--muted-foreground)] truncate">${c.role}</div></div></div>`).join('');
+    document.getElementById('spNotes').innerHTML=it.notes.map(n=>`<li>${n}</li>`).join('');
+    syncButtons(); renderList();
+  }
+
+  function syncButtons(){
+    document.querySelectorAll('.zone-filter').forEach(b=>{const on=b.dataset.zone===state.filterZone;b.className=`zone-filter px-1.5 py-1.5 text-[11px] font-medium rounded-md transition-colors ${on?'bg-[var(--primary)] text-[var(--primary-foreground)]':'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;});
+    document.querySelectorAll('.ang-btn').forEach(b=>{const on=b.dataset.ang===state.activeAng;b.className=`ang-btn shrink-0 px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${on?'bg-[var(--primary)] text-[var(--primary-foreground)]':'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;});
+    document.getElementById('btnSpin').className=`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-colors ${state.autoSpin?'bg-[var(--primary)] text-[var(--primary-foreground)]':'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;
+    const dm=document.getElementById('btnDims'); dm.textContent=state.showDims?'Dims: On':'Dims: Off'; dm.className=`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-colors ${state.showDims?'bg-[var(--secondary)] text-[var(--foreground)]':'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;
+    document.getElementById('btnLight').textContent=state.daylight?'Warm Studio':'Daylight';
+  }
+
+  function exportSpecPng(){
+    const it=getActive(); render(0.001);
+    const out=document.createElement('canvas'); out.width=1400; out.height=900; const ctx=out.getContext('2d');
+    ctx.fillStyle='#0f1115'; ctx.fillRect(0,0,1400,900);
+    const rx=32,ry=40,rw=820,rh=820;
+    ctx.fillStyle='#14171d'; ctx.beginPath(); ctx.roundRect(rx,ry,rw,rh,16); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(rx,ry,rw,rh,16); ctx.clip();
+    const sc=Math.max(rw/glCanvas.width, rh/glCanvas.height), dw=glCanvas.width*sc, dh=glCanvas.height*sc;
+    ctx.drawImage(glCanvas, rx+(rw-dw)/2, ry+(rh-dh)/2, dw, dh);
+    if(state.showDims) ctx.drawImage(dimCanvas, rx+(rw-dw)/2, ry+(rh-dh)/2, dw, dh);
+    ctx.restore(); ctx.strokeStyle='#2a303c'; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(rx,ry,rw,rh,16); ctx.stroke();
+    const sx=884, sw2=484; let y=52;
+    const wrap=(t,x,yy,mw,lh,f,c)=>{ ctx.font=f;ctx.fillStyle=c; let l=''; for(const w of t.split(' ')){const k=l?l+' '+w:w;if(ctx.measureText(k).width>mw&&l){ctx.fillText(l,x,yy);l=w;yy+=lh;}else l=k;} if(l){ctx.fillText(l,x,yy);yy+=lh;} return yy; };
+    ctx.fillStyle='#d97736'; ctx.font='700 12px ui-monospace,monospace'; ctx.fillText(`${it.id} · ${it.zoneLabel.toUpperCase()} · ${it.source.toUpperCase()}`,sx,y,sw2); y+=28;
+    y=wrap(it.name,sx,y,sw2,32,'700 25px system-ui,sans-serif','#f8fafc'); y+=6;
+    y=wrap(it.summary,sx,y,sw2,20,'400 14px system-ui,sans-serif','#98a2b3'); y+=16;
+    [['WIDTH (W)',`${it.w} cm`,cmToIn(it.w),'#f59e0b'],['DEPTH (D)',`${it.d} cm`,cmToIn(it.d),'#38bdf8'],['HEIGHT (H)',`${it.h} cm`,cmToIn(it.h),'#4ade80']].forEach((d,i)=>{
+      const bx=sx+i*164; ctx.fillStyle='#171a20';ctx.strokeStyle='#2a303c';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,y,154,78,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle=d[3];ctx.font='700 11px system-ui';ctx.fillText(d[0],bx+14,y+22);
+      ctx.fillStyle='#f8fafc';ctx.font='700 21px ui-monospace';ctx.fillText(d[1],bx+14,y+48);
+      ctx.fillStyle='#98a2b3';ctx.font='400 12px ui-monospace';ctx.fillText(d[2],bx+14,y+66);
+    });
+    y+=98; y=wrap(`Placement: ${it.placement} (Qty: ${it.qty}) — ${it.dimNote}`,sx,y,sw2,18,'400 12.5px system-ui','#cbd5e1'); y+=14;
+    ctx.fillStyle='#98a2b3';ctx.font='700 12px system-ui';ctx.fillText('COLORS & FINISHES',sx,y); y+=14;
+    for(const c of it.colors){
+      ctx.fillStyle='#171a20';ctx.strokeStyle='#2a303c';ctx.beginPath();ctx.roundRect(sx,y,sw2,40,8);ctx.fill();ctx.stroke();
+      ctx.fillStyle=c.hex;ctx.fillRect(sx+10,y+8,24,24);ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.strokeRect(sx+10,y+8,24,24);
+      ctx.fillStyle='#f8fafc';ctx.font='600 13px system-ui';ctx.fillText(c.name,sx+44,y+20);
+      ctx.fillStyle='#98a2b3';ctx.font='400 11.5px system-ui';ctx.fillText(c.role,sx+44,y+34);
+      ctx.fillStyle='#98a2b3';ctx.font='600 12px ui-monospace';ctx.fillText(c.hex,sx+sw2-70,y+25); y+=46;
+    }
+    y+=10; ctx.fillStyle='#98a2b3';ctx.font='700 12px system-ui';ctx.fillText('MATERIALS & BUILD SPEC',sx,y); y+=18;
+    y=wrap(it.material,sx,y,sw2,18,'400 12.5px system-ui','#e2e8f0'); y+=10;
+    for(const n of it.notes.slice(0,2)) { y=wrap('• '+n,sx,y,sw2,17,'400 12px system-ui','#98a2b3'); y+=4; }
+    ctx.fillStyle='#64748b';ctx.font='500 9.5px ui-monospace';ctx.fillText('Interactive 3D Spec: https://9ytshade.github.io/access-room-3d-tour/catalog.html#'+it.id,sx,872);
+    const a=document.createElement('a'); a.href=out.toDataURL('image/png'); a.download=`${it.id}_${it.name.toLowerCase().replace(/[^a-z0-9]+/g,'_')}_spec.png`; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function copySpecText(){
+    const it=getActive();
+    const txt=[`${it.id} — ${it.name} (${it.zoneLabel})`, `Type: ${it.source} | Qty: ${it.qty}`, `Dimensions: W ${it.w} cm (${cmToIn(it.w)}) × D ${it.d} cm (${cmToIn(it.d)}) × H ${it.h} cm (${cmToIn(it.h)})`, `Placement: ${it.placement}`, `Notes: ${it.dimNote}`, `Colors:`, ...it.colors.map(c=>`  - ${c.name} (${c.hex}) — ${c.role}`), `Materials: ${it.material}`, `Checklist:`, ...it.notes.map(n=>`  - ${n}`), `Search: ${it.keywords}`, `3D View: https://9ytshade.github.io/access-room-3d-tour/catalog.html#${it.id}`].join('\n');
+    navigator.clipboard.writeText(txt).then(()=>{ const b=document.getElementById('btnCopySpec'); b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy Spec Text',1800); });
+  }
+
+  let drag=false,lx=0,ly=0,pd=0;
+  glCanvas.addEventListener('pointerdown',(e)=>{state.autoSpin=false;syncButtons();drag=true;lx=e.clientX;ly=e.clientY;glCanvas.setPointerCapture(e.pointerId);});
+  glCanvas.addEventListener('pointermove',(e)=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;state.goalYaw-=dx*0.0085;state.goalPitch=Math.max(-0.15,Math.min(1.48,state.goalPitch+dy*0.0075));state.activeAng='';syncButtons();});
+  glCanvas.addEventListener('pointerup',()=>{drag=false;}); glCanvas.addEventListener('pointercancel',()=>{drag=false;});
+  glCanvas.addEventListener('wheel',(e)=>{e.preventDefault();state.goalDist=Math.max(0.45,Math.min(7.5,state.goalDist*(e.deltaY>0?1.09:0.91)));},{passive:false});
+  glCanvas.addEventListener('touchstart',(e)=>{if(e.touches.length>=2){drag=false;pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
+  glCanvas.addEventListener('touchmove',(e)=>{if(e.touches.length===2&&pd>0){drag=false;const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);state.goalDist=Math.max(0.45,Math.min(7.5,state.goalDist*(pd/d)));pd=d;}},{passive:true});
+  glCanvas.addEventListener('touchend',(e)=>{if(e.touches.length<2)pd=0;},{passive:true});
+
+  document.querySelectorAll('.zone-filter').forEach(b=>b.addEventListener('click',()=>{state.filterZone=b.dataset.zone;const l=getFiltered();if(l.length&&!l.some(x=>x.id===state.activeId))selectItem(l[0].id);else{syncButtons();renderList();}}));
+  document.getElementById('searchBox').addEventListener('input',(e)=>{state.search=e.target.value;renderList();});
+  document.getElementById('btnSpin').addEventListener('click',()=>{state.autoSpin=!state.autoSpin;syncButtons();});
+  document.getElementById('btnDims').addEventListener('click',()=>{state.showDims=!state.showDims;syncButtons();});
+  document.getElementById('btnLight').addEventListener('click',()=>{state.daylight=!state.daylight;syncButtons();});
+  document.getElementById('btnExportPng').addEventListener('click',exportSpecPng);
+  document.getElementById('btnCopySpec').addEventListener('click',copySpecText);
+  document.getElementById('btnToggleCatalog').addEventListener('click',()=>{document.getElementById('catalogDrawer').classList.toggle('hidden');document.getElementById('specDrawer').classList.add('hidden');});
+  document.getElementById('btnToggleSpecs').addEventListener('click',()=>{document.getElementById('specDrawer').classList.toggle('hidden');document.getElementById('catalogDrawer').classList.add('hidden');});
+  document.getElementById('btnPrev').addEventListener('click',()=>{const i=ITEMS.findIndex(x=>x.id===state.activeId);selectItem(ITEMS[(i-1+ITEMS.length)%ITEMS.length].id);});
+  document.getElementById('btnNext').addEventListener('click',()=>{const i=ITEMS.findIndex(x=>x.id===state.activeId);selectItem(ITEMS[(i+1)%ITEMS.length].id);});
+  document.querySelectorAll('.ang-btn').forEach(b=>b.addEventListener('click',()=>{const it=getActive();state.autoSpin=false;state.activeAng=b.dataset.ang;if(b.dataset.ang==='hero'){state.goalYaw=it.cam.yaw;state.goalPitch=it.cam.pitch;state.goalDist=it.cam.dist;}if(b.dataset.ang==='front'){state.goalYaw=0;state.goalPitch=0.08;state.goalDist=it.cam.dist*0.96;}if(b.dataset.ang==='side'){state.goalYaw=Math.PI/2;state.goalPitch=0.10;state.goalDist=it.cam.dist*0.96;}if(b.dataset.ang==='top'){state.goalYaw=0;state.goalPitch=1.46;state.goalDist=it.cam.dist*1.04;}if(b.dataset.ang==='back'){state.goalYaw=Math.PI;state.goalPitch=0.12;state.goalDist=it.cam.dist*0.96;}syncButtons();}));
+
+  const ok = initGL();
+  const h = (window.location.hash||'').replace('#','').toUpperCase();
+  selectItem(ITEMS.some(x=>x.id===h)?h:ITEMS[0].id);
+  window.addEventListener('hashchange',()=>{const hh=(window.location.hash||'').replace('#','').toUpperCase();if(ITEMS.some(x=>x.id===hh))selectItem(hh);});
+
+  let prev = performance.now();
+  function loop(now){ const dt=Math.min(0.05,Math.max(0.001,(now-prev)/1000)); prev=now; if(ok) render(dt); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

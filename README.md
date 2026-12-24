@@ -1,13 +1,18 @@
-# Access's Room — Interactive 3D Digital Twin & 2D Floor Plan
+# Access's Room — Interactive 3D Upgrade Suite & Spec Catalog
 
-Baseline current-state interactive WebGL 3D digital twin and scaled 2D architectural floor plan of Access's studio room (`~14.0 m²` total: `3.20 × 3.25 m` main bedroom + `1.90 × 1.42 m` east study & built-in wardrobe alcove), reconstructed from walkthrough video and photos prior to room upgrade design.
+Complete interactive WebGL 3D room transformation, live Before/After comparison, 5 buy-as-you-save phase toggles, scaled 2D floor plans, and a 12-item 3D furniture & fixture spec catalog for Access's `~14.0 m²` studio bedroom (`3.20 × 3.25 m`) and east study/wardrobe alcove (`1.90 × 1.42 m`).
 
-## Live Page
-- **Current Baseline (Before Upgrade) — 3D Digital Twin & 2D Plan:** https://9ytshade.github.io/access-room-3d-tour/
+## Live Pages
+- **Upgraded Warm Dark-Modern Studio (Interactive 3D Tour, Before/After & 5 Phase Toggles):** https://9ytshade.github.io/access-room-3d-tour/
+- **Before (Current Baseline Digital Twin):** https://9ytshade.github.io/access-room-3d-tour/original.html
+- **3D Furniture & Fixture Spec Catalog (12 Items · Exact cm/in Dimensions · Export PNG Spec Cards):** https://9ytshade.github.io/access-room-3d-tour/catalog.html
 
-## Observed Baseline Features
-- **Main Bedroom (`3.20 × 3.25 m`, `H = 2.85 m`):** 40×40 cm warm beige ceramic tiles with matching skirting, matte off-white walls, white panel-grid ceiling, black-and-gold 3-blade ceiling fan, and dual frosted half-dome wall sconces.
-- **North TV Feature Wall:** Floor-to-ceiling dark charcoal fluted WPC slats, 3 stacked framed certificates, white Carrara marble TV backdrop panel, 43" flatscreen TV, floating marble TV console (dual lockable side doors, 2-tier open shelf, flowers, Monster can, wall outlet & cords), and tall damask passage curtain.
-- **SW Sleep Corner & South Window Wall:** Charcoal diamond-quilted divan bed (`1.90 × 1.54 m`) with blue geometric checkered bedding and 3 pillows, sunlit damask curtain on scroll rod with hanging blue scarf, lower charcoal fluted wainscoting with white trunking & socket, framed floral vase print, black meter box & silver cross, and 3 pairs of slippers.
-- **East Entry Wall:** Dark brown carved geometric solid wood entry door with silver lever handle, top/bottom slide bolts, `"NO LOSS"` red sticker, and green/white scarf draped overhead.
-- **East Study & Wardrobe Alcove (`1.90 × 1.42 m` clear + `1.60 × 0.58 m` built-in wardrobe):** Floor-to-ceiling 3-door warm walnut built-in wardrobe (with hanging green cap & printed sash), bright emerald-green office desk with brown timber edging & storage jugs, black horizontal-ribbed ergonomic mesh chair with draped clothes, barred exterior window with parted damask curtains, high-mounted cream split AC, and glowing red digital voltage protector (AVS).
+## Smart Keeps (Zero Waste)
+Preserves Access's best existing investments: the white Carrara marble TV backdrop & floating console, dark charcoal fluted WPC wall slats & SE wainscoting, charcoal diamond-quilted divan base & mattress, floor-to-ceiling 3-door walnut wardrobe, black horizontal-ribbed ergonomic swivel chair, working Split AC unit, matte-black & gold 3-blade ceiling fan, carved espresso solid wood entry door, and 3 award certificates.
+
+## 5 Buy-As-You-Save Upgrade Phases
+1. **Phase 1 — Paint, Rug, Tailored Curtains & Hardware:** Warm stone-charcoal matte paint (`#30343b`), `200 × 160 cm` woven charcoal-oatmeal rug, floor-to-ceiling charcoal linen + smoke sheer curtains (South & North), inside-mount zebra blind for the barred alcove window, matte-black long bar pulls on the built-in wardrobe, and clean carved entry door.
+2. **Phase 2 — Sleep Sanctuary & Dressing Corner:** Vertical-fluted charcoal wall headboard (`158 × 115 cm`) with warm 2700K LED halo behind the kept divan base, hotel graphite/oatmeal/terracotta bedding, floating walnut bedside shelf + mushroom lamp, and a `56 × 172 cm` warm-backlit full-length mirror + 3 matte-black bag/cap pegs on the NW West wall.
+3. **Phase 3 — TV Feature Wall 2700K Glow-Up:** Recessed 2700K LED halo backlighting behind the existing marble TV panel & under the floating console, hidden cable management, slim matte-black soundbar + woven storage baskets, matte-black ceramic pampas vase, and dual matte-black architectural up-down sconces.
+4. **Phase 4 — Custom Walnut Executive Study Alcove:** Replaces the bright-green desk with a `150 × 56 × 75 cm` American walnut & matte-black steel desk (reusing his existing mesh chair & Split AC), 27" monitor on arm + laptop stand + light bar, 2-row floating walnut shelves with charcoal storage cubes, and his 3 award certificates aligned in matching matte-black frames.
+5. **Phase 5 — Slim Entry Shoe Cabinet, Greenery & Flush Ceiling Rings:** Slim `86 × 20 × 82 cm` walnut & charcoal 3-tier shoe cabinet flush against the SE wainscoting (100% clears the inward door swing!), tall potted Snake Plant, and dual matte-black flush LED ceiling rings complementing his black-and-gold ceiling fan.
