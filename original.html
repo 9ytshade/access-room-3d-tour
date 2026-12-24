@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Access's Room — Current Baseline 3D Digital Twin &amp; Floor Plan</title>
-  <meta name="description" content="Exact current-state 3D WebGL digital twin and scaled 2D floor plan of Access's studio bedroom and east study/wardrobe alcove (~14.0 m²) before upgrades." />
+  <meta name="description" content="Exact current-state 3D WebGL digital twin and scaled 2D floor plan of Access's studio bedroom and east study/wardrobe alcove (~14.5 m²) before upgrades." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Access's Room — Current Baseline 3D Digital Twin" />
   <meta property="og:description" content="Orbit the exact current state of Access's bedroom and east study/wardrobe alcove in interactive 3D WebGL and scaled 2D floor plan." />
@@ -90,7 +90,7 @@
         <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
         <div class="min-w-0">
           <h1 class="text-sm font-semibold tracking-tight truncate">Access's Room — Current State 3D Digital Twin</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Main Bedroom (3.20×3.25m) · East Study &amp; Wardrobe Alcove (1.90×1.42m) · ~14.0 m²</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Main Bedroom (3.20×3.40m) · East Study &amp; Wardrobe Alcove (1.90×1.42m) · ~14.5 m²</p>
         </div>
       </div>
 
@@ -199,11 +199,11 @@
         <div id="detailCard" class="p-3.5 border-b border-[var(--border)] bg-[var(--background)] space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span id="detailTag" class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Baseline</span>
-            <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">~14.0 m² total</span>
+            <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">~14.5 m² total</span>
           </div>
           <h2 id="detailTitle" class="text-sm font-semibold">Access's Studio Room (Current State)</h2>
           <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
-            Main bedroom (3.20×3.25m) with North marble/fluted-slat TV wall, SW blue-checkered divan bed, sunlit South damask curtain &amp; fluted wainscoting, carved East entry door, plus an East study/wardrobe alcove (1.90×1.42m clear) housing a 3-door walnut wardrobe, emerald-green desk, mesh chair, barred window &amp; split AC.
+            Main bedroom (3.20×3.40m) with North marble/fluted-slat TV wall, SW blue-checkered divan bed (North–South with pillows by the South window), sunlit South damask curtain &amp; fluted wainscoting, carved East entry door, plus an East study/wardrobe alcove (1.90×1.42m clear) housing a 3-door walnut wardrobe, emerald-green desk, mesh chair, barred window &amp; split AC.
           </p>
         </div>
 
@@ -231,7 +231,7 @@
   // =========================================================================
   const R = {
     W: 3.20,
-    D: 3.25,
+    D: 3.40,
     H: 2.85,
     ALC_X1: 3.20,
     ALC_X2: 5.10,
@@ -240,8 +240,8 @@
     WARD_X1: 3.26,
     WARD_X2: 4.86,
     WARD_D: 0.58,
-    DOOR_Z1: 2.21,
-    DOOR_Z2: 3.04,
+    DOOR_Z1: 2.35,
+    DOOR_Z2: 3.18,
     DOOR_H: 2.06
   };
 
@@ -277,10 +277,10 @@
       id: 'bed',
       tag: 'Sleep Zone',
       title: 'Divan Bed & Blue Checkered Bedding',
-      dims: '1.90 × 1.54 × 0.60 m · SW Corner',
-      pos: [0.96, 0.64, 2.45],
-      cam: { target: [1.15, 0.85, 2.40], yaw: 2.40, pitch: 0.22, dist: 2.48 },
-      desc: 'Tall charcoal-grey diamond-tufted divan base topped with a thick foam mattress wrapped in a vibrant royal-blue, cyan & navy geometric checkered bedsheet, lined with 3 pillows (olive-khaki, cream, and matching blue checkered) against the blank West wall.'
+      dims: '1.54 × 1.90 × 0.60 m · Head by Window',
+      pos: [0.79, 0.64, 2.43],
+      cam: { target: [1.05, 0.85, 2.45], yaw: 2.42, pitch: 0.22, dist: 2.55 },
+      desc: 'Tall charcoal-grey diamond-tufted divan base running North-South along the West wall with the headrest against the South window curtain (facing the TV) — leaving generous space between the bed and the East entry door. Dressed in royal-blue geometric checkered bedding with 3 pillows.'
     },
     {
       id: 'south_curtain',
@@ -1485,29 +1485,29 @@
     box(R.W - 0.007, 0.048, R.WARD_D / 2, 0.014, 0.096, R.WARD_D, skirtCol);
 
     if (showEastDoor) {
-      // North pier (Z: 2.00..2.21) + South pier (Z: 3.04..3.25) + Header above door (Y: 2.06..2.85)
-      box(R.W + tWall / 2, R.H / 2, 2.105, tWall, R.H, 0.21, wallCol, { tex: texs.wallWhite });
-      box(R.W + tWall / 2, R.H / 2, 3.145, tWall, R.H, 0.21, wallCol, { tex: texs.wallWhite });
-      box(R.W + tWall / 2, 2.455, 2.625, tWall, 0.79, 0.83, wallCol, { tex: texs.wallWhite });
-      box(R.W - 0.007, 0.048, 2.105, 0.014, 0.096, 0.21, skirtCol);
-      box(R.W - 0.007, 0.048, 3.145, 0.014, 0.096, 0.21, skirtCol);
+      // North pier (Z: 2.00..2.35) + South pier (Z: 3.18..3.40) + Header above door (Y: 2.06..2.85)
+      box(R.W + tWall / 2, R.H / 2, 2.175, tWall, R.H, 0.35, wallCol, { tex: texs.wallWhite });
+      box(R.W + tWall / 2, R.H / 2, 3.29, tWall, R.H, 0.22, wallCol, { tex: texs.wallWhite });
+      box(R.W + tWall / 2, 2.455, 2.765, tWall, 0.79, 0.83, wallCol, { tex: texs.wallWhite });
+      box(R.W - 0.007, 0.048, 2.175, 0.014, 0.096, 0.35, skirtCol);
+      box(R.W - 0.007, 0.048, 3.29, 0.014, 0.096, 0.22, skirtCol);
       // Small wrap of charcoal fluted wainscoting next to SE corner (photo_4!)
-      box(R.W - 0.016, 0.525, 3.16, 0.022, 0.87, 0.16, [1, 1, 1, 1], { tex: texs.flutedSlats, uvScale: [0.4, 0.6] });
+      box(R.W - 0.016, 0.525, 3.31, 0.022, 0.87, 0.16, [1, 1, 1, 1], { tex: texs.flutedSlats, uvScale: [0.4, 0.6] });
 
       // Dark wood door jamb frame
       box(R.W + 0.02, 1.03, R.DOOR_Z1, 0.12, R.DOOR_H, 0.035, [0.18, 0.11, 0.08, 1.0]);
       box(R.W + 0.02, 1.03, R.DOOR_Z2, 0.12, R.DOOR_H, 0.035, [0.18, 0.11, 0.08, 1.0]);
-      box(R.W + 0.02, R.DOOR_H + 0.015, 2.625, 0.12, 0.035, 0.86, [0.18, 0.11, 0.08, 1.0]);
+      box(R.W + 0.02, R.DOOR_H + 0.015, 2.765, 0.12, 0.035, 0.86, [0.18, 0.11, 0.08, 1.0]);
 
       // Green & White Scarf draped in a smooth catenary swag above the entry door (photo_4!)
-      box(R.W - 0.015, 2.24, 2.22, 0.014, 0.26, 0.045, [0.12, 0.52, 0.26, 1.0]); // left vertical hang
-      box(R.W - 0.015, 2.09, 2.22, 0.012, 0.05, 0.042, [0.90, 0.92, 0.90, 1.0]); // white fringe
-      box(R.W - 0.015, 2.24, 3.03, 0.014, 0.26, 0.045, [0.12, 0.52, 0.26, 1.0]); // right vertical hang
-      box(R.W - 0.015, 2.09, 3.03, 0.012, 0.05, 0.042, [0.90, 0.92, 0.90, 1.0]); // white fringe
+      box(R.W - 0.015, 2.24, 2.36, 0.014, 0.26, 0.045, [0.12, 0.52, 0.26, 1.0]);
+      box(R.W - 0.015, 2.09, 2.36, 0.012, 0.05, 0.042, [0.90, 0.92, 0.90, 1.0]);
+      box(R.W - 0.015, 2.24, 3.17, 0.014, 0.26, 0.045, [0.12, 0.52, 0.26, 1.0]);
+      box(R.W - 0.015, 2.09, 3.17, 0.012, 0.05, 0.042, [0.90, 0.92, 0.90, 1.0]);
       for (let i = 0; i < 7; i++) {
         const t = (i + 0.5) / 7;
-        const sz = 2.23 + t * 0.79;
-        const u = (t - 0.5) * 2; // -1..1
+        const sz = 2.37 + t * 0.79;
+        const u = (t - 0.5) * 2;
         const sy = 2.22 + u * u * 0.14;
         const slope = 2 * u * 0.14 / 0.395;
         const col = i === 3 ? [0.90, 0.94, 0.90, 1.0] : [0.12, 0.52, 0.26, 1.0];
@@ -1688,33 +1688,30 @@
     box(chX - 0.02, 0.52, chZ - 0.12, 0.22, 0.08, 0.20, [0.76, 0.20, 0.24, 1.0], { ry: 0.3 });
 
     // -----------------------------------------------------------------------
-    // G. SW CORNER QUILTED DIVAN BED, BLUE CHECKERED BEDDING & SLIPPERS
+    // G. SW CORNER QUILTED DIVAN BED (HEADREST AT SOUTH WINDOW, FACING NORTH TV!)
     // -----------------------------------------------------------------------
-    // Charcoal Diamond-Quilted Box-Spring Divan Base (X: 0.02..1.92, Z: 1.68..3.22, Y: 0..0.38)
-    box(0.97, 0.19, 2.45, 1.90, 0.38, 1.54, [1, 1, 1, 1], { tex: texs.divanQuilt, uvScale: [3.2, 0.8], shininess: 14, spec: 0.06 });
-    shadowQuad(0.97, 2.45, 2.04, 1.68, 0.74);
+    // Charcoal Diamond-Quilted Box-Spring Divan Base (X: 0.02..1.56, Z: 1.48..3.38, Y: 0..0.38)
+    box(0.79, 0.19, 2.43, 1.54, 0.38, 1.90, [1, 1, 1, 1], { tex: texs.divanQuilt, uvScale: [2.8, 0.8], shininess: 14, spec: 0.06 });
+    shadowQuad(0.79, 2.43, 1.68, 2.04, 0.74);
     // Thick Mattress with Vibrant Blue Geometric Checkered Bedsheet (Y: 0.38..0.60)
-    box(0.97, 0.49, 2.45, 1.92, 0.22, 1.56, [1, 1, 1, 1], { tex: texs.blueCheckBed, uvScale: [1.8, 1.5], shininess: 10, spec: 0.04, ao: 0.35 });
-    // 3 Pillows lined along West blank wall (00:01 & 00:26!)
-    // 1. South/curtain side olive-khaki crumpled pillow/duvet
-    sphere(0.28, 0.66, 2.94, 0.36, 0.16, 0.46, [0.64, 0.62, 0.46, 1.0], { ry: 0.22 });
-    // 2. Center cream/off-white pillow
-    box(0.26, 0.65, 2.46, 0.34, 0.11, 0.48, [0.91, 0.90, 0.84, 1.0], { ry: -0.06, rz: -0.14 });
-    // 3. North/open side blue geometric checkered pillow (visible on left edge of photo_1!)
-    box(0.24, 0.68, 1.94, 0.30, 0.14, 0.48, [1, 1, 1, 1], { tex: texs.blueCheckBed, uvScale: [0.6, 0.8], rz: -0.35 });
+    box(0.79, 0.49, 2.43, 1.56, 0.22, 1.92, [1, 1, 1, 1], { tex: texs.blueCheckBed, uvScale: [1.5, 1.8], shininess: 10, spec: 0.04, ao: 0.35 });
+    // 3 Pillows lined along South Window Headrest End (Z ~ 3.12, facing North toward TV!)
+    sphere(1.26, 0.66, 3.12, 0.44, 0.16, 0.36, [0.64, 0.62, 0.46, 1.0], { ry: 0.22 }); // olive-khaki pillow (East)
+    box(0.79, 0.65, 3.14, 0.46, 0.11, 0.34, [0.91, 0.90, 0.84, 1.0], { ry: -0.05, rx: 0.14 }); // cream pillow (center)
+    box(0.32, 0.68, 3.16, 0.46, 0.14, 0.30, [1, 1, 1, 1], { tex: texs.blueCheckBed, uvScale: [0.8, 0.6], rx: 0.32 }); // blue check pillow (West)
 
     // 3 Pairs of Slippers/Clogs lined neatly along SE Fluted Wainscoting (photo_3 & photo_4!)
     const slippers = [
-      { x: 2.98, col: [0.12, 0.13, 0.15, 1.0], top: [0.92, 0.93, 0.95, 1.0] }, // black & white slides
-      { x: 2.66, col: [0.76, 0.60, 0.34, 1.0], top: [0.72, 0.56, 0.30, 1.0] }, // tan/yellow clogs
-      { x: 2.32, col: [0.28, 0.18, 0.14, 1.0], top: [0.24, 0.15, 0.11, 1.0] }  // dark brown slides
+      { x: 2.98, col: [0.12, 0.13, 0.15, 1.0], top: [0.92, 0.93, 0.95, 1.0] },
+      { x: 2.66, col: [0.76, 0.60, 0.34, 1.0], top: [0.72, 0.56, 0.30, 1.0] },
+      { x: 2.32, col: [0.28, 0.18, 0.14, 1.0], top: [0.24, 0.15, 0.11, 1.0] }
     ];
     for (const sp of slippers) {
       for (const ox of [-0.055, 0.055]) {
-        box(sp.x + ox, 0.022, 3.04, 0.09, 0.036, 0.24, sp.col);
-        box(sp.x + ox, 0.052, 3.01, 0.088, 0.026, 0.095, sp.top);
+        box(sp.x + ox, 0.022, R.D - 0.22, 0.09, 0.036, 0.24, sp.col);
+        box(sp.x + ox, 0.052, R.D - 0.25, 0.088, 0.026, 0.095, sp.top);
       }
-      shadowQuad(sp.x, 3.04, 0.28, 0.30, 0.46);
+      shadowQuad(sp.x, R.D - 0.22, 0.28, 0.30, 0.46);
     }
 
     // -----------------------------------------------------------------------
@@ -1952,14 +1949,14 @@
     drawRect(0.24, 0.02, 1.54, 0.30, '#e2e8f0', '#64748b', 'Marble TV Console', '1.54 × 0.30 m', '#0f172a');
     drawRect(1.98, 0.02, 1.18, 0.10, '#475569', '#94a3b8', '', '');
 
-    // SW Divan Bed + 3 Pillows
-    drawRect(0.02, 1.68, 1.90, 1.54, '#1e3a8a', '#60a5fa', 'Divan Bed (Blue Check)', '1.90 × 1.54 m', '#f8fafc', 0.18);
-    ctx.fillStyle = '#a3a078'; ctx.fillRect(px(0.08), pz(2.74), 0.32 * scale, 0.40 * scale);
-    ctx.fillStyle = '#e7e5dc'; ctx.fillRect(px(0.08), pz(2.26), 0.32 * scale, 0.40 * scale);
-    ctx.fillStyle = '#3b82f6'; ctx.fillRect(px(0.08), pz(1.76), 0.32 * scale, 0.40 * scale);
+    // SW Divan Bed (North-South, Headrest at South Window!) + 3 Pillows
+    drawRect(0.02, 1.48, 1.54, 1.90, '#1e3a8a', '#60a5fa', 'Divan Bed', '1.54 × 1.90 m');
+    ctx.fillStyle = '#3b82f6'; ctx.fillRect(px(0.10), pz(3.00), 0.42 * scale, 0.30 * scale);
+    ctx.fillStyle = '#e7e5dc'; ctx.fillRect(px(0.58), pz(3.00), 0.42 * scale, 0.30 * scale);
+    ctx.fillStyle = '#a3a078'; ctx.fillRect(px(1.06), pz(3.00), 0.42 * scale, 0.30 * scale);
 
     // Slippers along SE Wainscoting
-    drawRect(2.22, 2.94, 0.88, 0.24, '#292c33', '#71717a', 'Slippers', '');
+    drawRect(2.22, R.D - 0.32, 0.88, 0.24, '#292c33', '#71717a', 'Slippers', '');
 
     // Alcove: Built-in 3-Door Walnut Wardrobe + Green Desk + Mesh Chair
     drawRect(3.26, 0.00, 1.60, 0.58, '#6f4329', '#c08457', '3-Door Wardrobe', '1.60 × 0.58 m');
@@ -2018,15 +2015,15 @@
     }
     drawDim(px(0), pz(-0.34), px(R.W), pz(-0.34), 'Main Room 3.20 m');
     drawDim(px(R.ALC_X1), pz(-0.34), px(R.ALC_X2), pz(-0.34), 'Alcove 1.90 m');
-    drawDim(px(-0.34), pz(0), px(-0.34), pz(R.D), '3.25 m');
+    drawDim(px(-0.34), pz(0), px(-0.34), pz(R.D), '3.40 m');
     drawDim(px(R.ALC_X2 + 0.50), pz(R.ALC_Z1), px(R.ALC_X2 + 0.50), pz(R.ALC_Z2), '1.42 m');
-    drawDim(px(R.W + 0.42), pz(R.ALC_Z2), px(R.W + 0.42), pz(R.D), '1.25 m');
+    drawDim(px(R.W + 0.42), pz(R.ALC_Z2), px(R.W + 0.42), pz(R.D), '1.40 m');
 
     ctx.fillStyle = colBlue; ctx.font = '600 10px system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Sunlit South Window + Damask Curtain', px(1.16), pz(R.D + 0.22));
     ctx.save(); ctx.translate(px(R.ALC_X2 + 0.18), pz(1.22)); ctx.rotate(-Math.PI / 2); ctx.fillText('Barred Win + AC', 0, 0); ctx.restore();
     ctx.fillStyle = colPrim;
-    ctx.fillText('Entry Door', px(R.W - 0.42), pz(2.60));
+    ctx.fillText('Entry Door', px(R.W - 0.42), pz(2.76));
     ctx.fillStyle = colMuted;
     ctx.fillText('Tall Curtain', px(2.57), pz(-0.14));
   }
