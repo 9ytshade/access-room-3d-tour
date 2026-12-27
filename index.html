@@ -98,8 +98,8 @@
           </button>
         </div>
 
-        <button id="btnToggleSidebar" aria-label="Toggle Upgrade Phases" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">
-          Palette &amp; Phases
+        <button id="btnToggleSidebar" aria-label="Toggle Color Studio" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">
+          Color Studio
         </button>
       </div>
     </header>
@@ -142,85 +142,95 @@
         </div>
       </main>
 
-      <!-- Right Sidebar: Live Wall Paint Swatcher, Controls, Phases & Hotspots -->
-      <aside id="sidebar" class="absolute lg:static right-0 top-0 bottom-0 w-80 max-w-[85vw] shrink-0 bg-[var(--card)] border-l border-[var(--border)] flex flex-col h-full z-30 shadow-2xl lg:shadow-none">
-        <!-- Live Wall Paint Tester -->
-        <div class="p-3 border-b border-[var(--border)] space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Wall Paint Matcher</span>
-            <button id="btnResetView" class="text-xs text-[var(--link)] hover:underline px-1">Reset View</button>
+      <!-- Right Sidebar: 2-Tab Color Studio (Wall + 8 Furniture Matchers) & Phases/Zones -->
+      <aside id="sidebar" class="absolute lg:static right-0 top-0 bottom-0 w-[340px] max-w-[88vw] shrink-0 bg-[var(--card)] border-l border-[var(--border)] flex flex-col h-full z-30 shadow-2xl lg:shadow-none">
+        <!-- Sidebar Tab Header -->
+        <div class="p-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+          <div class="inline-flex flex-1 rounded-lg p-0.5 bg-[var(--background)] border border-[var(--border)]" role="tablist" aria-label="Sidebar Panels">
+            <button id="tabColors" role="tab" aria-selected="true" class="flex-1 px-2 py-1.5 text-xs font-semibold rounded-md transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">Color Studio</button>
+            <button id="tabPhases" role="tab" aria-selected="false" class="flex-1 px-2 py-1.5 text-xs font-medium rounded-md transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Phases &amp; Zones</button>
           </div>
-          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Wall Paint Color">
-            <button data-paint="petrol" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--primary)] bg-[var(--background)] transition-colors">
-              <span class="w-full h-4 rounded border border-white/25" style="background:#0D2431"></span>
-              <span class="text-[10px] font-semibold leading-tight">Deep Petrol ★</span>
-              <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#0D2431</span>
-            </button>
-            <button data-paint="greige" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors">
-              <span class="w-full h-4 rounded border border-white/20" style="background:#CFCAC0"></span>
-              <span class="text-[10px] font-medium leading-tight">Warm Greige</span>
-              <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#CFCAC0</span>
-            </button>
-            <button data-paint="alabaster" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors">
-              <span class="w-full h-4 rounded border border-white/20" style="background:#EAE5DC"></span>
-              <span class="text-[10px] font-medium leading-tight">Soft Linen</span>
-              <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#EAE5DC</span>
-            </button>
-          </div>
-
-          <!-- Quick Toggles -->
-          <div class="grid grid-cols-2 gap-1.5 pt-1">
-            <button id="togWardrobe" class="flex items-center justify-between px-2 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">
-              <span>Closet</span>
-              <span id="lblWardrobe" class="font-mono text-[var(--muted-foreground)]">Closed</span>
-            </button>
-            <button id="togDoor" class="flex items-center justify-between px-2 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">
-              <span>Entry Door</span>
-              <span id="lblDoor" class="font-mono text-[var(--muted-foreground)]">Closed</span>
-            </button>
-            <button id="togFan" class="flex items-center justify-between px-2 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">
-              <span>Ceiling Fan</span>
-              <span id="lblFan" class="font-mono text-[var(--primary)]">On</span>
-            </button>
-            <button id="togCutaway" class="flex items-center justify-between px-2 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">
-              <span>Walls</span>
-              <span id="lblCutaway" class="font-mono text-[var(--primary)]">Auto</span>
-            </button>
-            <button id="togPins" class="col-span-2 flex items-center justify-between px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition-colors">
-              <span>Detail Pins</span>
-              <span id="lblPins" class="font-mono text-[var(--primary)]">Shown</span>
-            </button>
-          </div>
-          <a href="./catalog.html" class="block w-full text-center px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:bg-[var(--secondary)] transition-colors">
-            Open 12-Item 3D Color &amp; Build Specs →
-          </a>
+          <button id="btnResetView" class="text-[11px] text-[var(--link)] hover:underline px-1 shrink-0">Reset Cam</button>
         </div>
 
-        <!-- Detail Inspector Card -->
-        <div id="detailCard" class="p-3.5 border-b border-[var(--border)] bg-[var(--background)] space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span id="detailTag" class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Paint Sample</span>
-            <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">Deep Petrol #0D2431</span>
-          </div>
-          <h2 id="detailTitle" class="text-sm font-semibold">Access's Chosen Wall Paint (#0D2431)</h2>
-          <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
-            Matched directly to his exterior house-wall paint sample (Deep Midnight Petrol / Dark Teal-Navy #0D2431) across all painted walls while keeping his bought silver-velvet bed, slate-blue curtains, cream bouclé chair, round black table &amp; all other pieces completely unchanged so he can judge the wall color first. Use the swatches above to compare live!
-          </p>
-        </div>
-
-        <!-- Buy-As-You-Save Phases + Hotspots -->
-        <div class="flex-1 overflow-y-auto scroll-thin p-3 space-y-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between px-1">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Phases (Owned + Future)</span>
-              <button id="btnAllPhases" class="text-xs text-[var(--link)] hover:underline">All On</button>
+        <!-- TAB 1: COLOR STUDIO (4 WALL PAINTS + 8 INDEPENDENT 4-COLOR FURNITURE MATCHERS) -->
+        <div id="panelColors" class="flex-1 min-h-0 flex flex-col">
+          <div class="flex-1 overflow-y-auto scroll-thin p-3 space-y-3">
+            <!-- Wall Paint Matcher (4 Colors) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Wall Paint (4)</span>
+                <div class="flex items-center gap-2">
+                  <button id="btnCopyMix" class="text-[11px] font-medium text-[var(--link)] hover:underline">Copy Mix</button>
+                  <button id="btnResetColors" class="text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset All</button>
+                </div>
+              </div>
+              <div id="wallPaintGrid" class="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Wall Paint Color"></div>
             </div>
-            <div id="phaseList" class="space-y-1.5"></div>
+
+            <!-- Independent Furniture Color Matchers (8 Items x 4 Colors Each) -->
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Furniture Colors (4 Each)</span>
+                <span class="text-[10px] text-[var(--muted-foreground)]">Tap name to focus</span>
+              </div>
+              <div id="furnMatcherList" class="space-y-1.5"></div>
+            </div>
           </div>
 
-          <div class="space-y-1 pt-2 border-t border-[var(--border)]">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] px-1 pb-1">Inspect Room Zones</div>
-            <div id="hotspotList" class="space-y-1"></div>
+          <!-- Compact Room Toggles Footer -->
+          <div class="p-2.5 border-t border-[var(--border)] bg-[var(--background)]/60 space-y-1.5 shrink-0">
+            <div class="grid grid-cols-3 gap-1">
+              <button id="togWardrobe" class="flex items-center justify-between px-2 py-1 text-[11px] rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors">
+                <span>Closet</span><span id="lblWardrobe" class="font-mono text-[var(--muted-foreground)]">Off</span>
+              </button>
+              <button id="togDoor" class="flex items-center justify-between px-2 py-1 text-[11px] rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors">
+                <span>Door</span><span id="lblDoor" class="font-mono text-[var(--muted-foreground)]">Off</span>
+              </button>
+              <button id="togFan" class="flex items-center justify-between px-2 py-1 text-[11px] rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors">
+                <span>Fan</span><span id="lblFan" class="font-mono text-[var(--primary)]">On</span>
+              </button>
+              <button id="togCutaway" class="flex items-center justify-between px-2 py-1 text-[11px] rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors">
+                <span>Walls</span><span id="lblCutaway" class="font-mono text-[var(--primary)]">Auto</span>
+              </button>
+              <button id="togPins" class="col-span-2 flex items-center justify-between px-2 py-1 text-[11px] rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors">
+                <span>Detail Pins</span><span id="lblPins" class="font-mono text-[var(--primary)]">Shown</span>
+              </button>
+            </div>
+            <a href="./catalog.html" class="block w-full text-center px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] hover:bg-[var(--secondary)] transition-colors">
+              Open 12-Item 3D Color &amp; Build Specs →
+            </a>
+          </div>
+        </div>
+
+        <!-- TAB 2: PHASES & ROOM ZONES -->
+        <div id="panelPhases" class="hidden flex-1 min-h-0 flex-col">
+          <!-- Detail Inspector Card -->
+          <div id="detailCard" class="p-3.5 border-b border-[var(--border)] bg-[var(--background)] space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="detailTag" class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Color Studio</span>
+              <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">Deep Petrol #0D2431</span>
+            </div>
+            <h2 id="detailTitle" class="text-sm font-semibold">Custom Room &amp; Furniture Color Matcher</h2>
+            <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              Switch the wall paint (4 options) or mix and match any individual furniture item (4 harmonized colors each) in the Color Studio tab without changing other pieces. Click any numbered room pin or zone below to inspect specs.
+            </p>
+          </div>
+
+          <!-- Buy-As-You-Save Phases + Hotspots -->
+          <div class="flex-1 overflow-y-auto scroll-thin p-3 space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Phases (Owned + Future)</span>
+                <button id="btnAllPhases" class="text-xs text-[var(--link)] hover:underline">All On</button>
+              </div>
+              <div id="phaseList" class="space-y-1.5"></div>
+            </div>
+
+            <div class="space-y-1 pt-2 border-t border-[var(--border)]">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] px-1 pb-1">Inspect Room Zones</div>
+              <div id="hotspotList" class="space-y-1"></div>
+            </div>
           </div>
         </div>
       </aside>
@@ -247,10 +257,99 @@
   };
 
   const PAINTS = {
-    petrol:    { name: 'Deep Petrol #0D2431', hex: '#0D2431', accent: '#0D2431', skirt: [0.06,0.15,0.21,1], col: [0.98,0.99,1.00,1] },
-    greige:    { name: 'Warm Greige #CFCAC0', hex: '#CFCAC0', accent: '#3C4350', skirt: [0.68,0.65,0.61,1], col: [0.98,0.97,0.95,1] },
-    alabaster: { name: 'Soft Linen #EAE5DC',  hex: '#EAE5DC', accent: '#48515F', skirt: [0.76,0.72,0.67,1], col: [0.99,0.98,0.96,1] }
+    petrol:    { id: 'petrol',    short: 'Petrol ★',   name: 'Deep Petrol #0D2431',    hex: '#0D2431', texKey: 'wallPetrol',    allWalls: true,  skirt: [0.06,0.15,0.21,1], conduit: [0.08,0.20,0.27,1], col: [0.98,0.99,1.00,1] },
+    charcoal:  { id: 'charcoal',  short: 'Charcoal',   name: 'Charcoal Slate #363D48', hex: '#363D48', texKey: 'wallCharcoal',  allWalls: true,  skirt: [0.20,0.23,0.27,1], conduit: [0.24,0.27,0.32,1], col: [0.97,0.98,1.00,1] },
+    greige:    { id: 'greige',    short: 'Greige',     name: 'Warm Greige #CFCAC0',    hex: '#CFCAC0', texKey: 'wallGreige',    allWalls: false, skirt: [0.68,0.65,0.61,1], conduit: [0.68,0.66,0.62,1], col: [0.98,0.97,0.95,1] },
+    alabaster: { id: 'alabaster', short: 'Linen',      name: 'Soft Linen #EAE5DC',     hex: '#EAE5DC', texKey: 'wallAlabaster', allWalls: false, skirt: [0.76,0.72,0.67,1], conduit: [0.78,0.76,0.72,1], col: [0.99,0.98,0.96,1] }
   };
+
+  // Independent 4-Color Furniture Matchers (curated to harmonize across all 4 wall paints!)
+  const DEFAULT_COLORS = {
+    wall: 'petrol',
+    bedFrame: 'silver',
+    bedding: 'ivory_slate',
+    curtains: 'slate',
+    chair: 'cream',
+    sideTable: 'black',
+    rug: 'oatmeal',
+    desk: 'walnut',
+    shoeCab: 'slate'
+  };
+
+  const FURN_PALETTES = [
+    {
+      key: 'bedFrame', label: 'Bed Frame', focus: 'bed', phase: 'p2',
+      options: [
+        { id: 'silver',   name: 'Silver Velvet ★', hex: '#7E838A', rgb: [0.58,0.60,0.64,1] },
+        { id: 'cream',    name: 'Warm Cream',      hex: '#DCD4C6', rgb: [0.96,0.92,0.86,1] },
+        { id: 'charcoal', name: 'Charcoal Velvet', hex: '#2F333A', rgb: [0.24,0.26,0.30,1] },
+        { id: 'cognac',   name: 'Cognac Camel',    hex: '#9B6A44', rgb: [0.72,0.48,0.30,1] }
+      ]
+    },
+    {
+      key: 'bedding', label: 'Bedding Set', focus: 'bed', phase: 'p2',
+      options: [
+        { id: 'ivory_slate',   name: 'Ivory & Slate ★', hex: '#EEEBE4', duvet: [0.97,0.96,0.94,1], pillow: [0.30,0.35,0.42,1], throwCol: [0.58,0.54,0.49,1] },
+        { id: 'warm_sand',     name: 'Warm Sand',       hex: '#D8CCB8', duvet: [0.89,0.84,0.76,1], pillow: [0.28,0.21,0.17,1], throwCol: [0.92,0.89,0.84,1] },
+        { id: 'petrol_ivory',  name: 'Petrol & Ivory',  hex: '#1A3B4C', duvet: [0.16,0.34,0.43,1], pillow: [0.93,0.91,0.87,1], throwCol: [0.68,0.46,0.29,1] },
+        { id: 'charcoal_rust', name: 'Charcoal & Rust', hex: '#3A3E46', duvet: [0.27,0.29,0.33,1], pillow: [0.93,0.91,0.87,1], throwCol: [0.68,0.38,0.24,1] }
+      ]
+    },
+    {
+      key: 'curtains', label: 'Curtains & Blind', focus: 'bed', phase: 'p1',
+      options: [
+        { id: 'slate',    name: 'Slate Blue ★',   hex: '#4B5565', curtTex: 'curtain_slate',    zebraTex: 'zebra_slate' },
+        { id: 'oatmeal',  name: 'Warm Oatmeal',   hex: '#C9BFAF', curtTex: 'curtain_oatmeal',  zebraTex: 'zebra_oatmeal' },
+        { id: 'ivory',    name: 'Crisp Ivory',    hex: '#E6E1D8', curtTex: 'curtain_ivory',    zebraTex: 'zebra_ivory' },
+        { id: 'charcoal', name: 'Deep Charcoal',  hex: '#292D34', curtTex: 'curtain_charcoal', zebraTex: 'zebra_charcoal' }
+      ]
+    },
+    {
+      key: 'chair', label: 'Lounge Chair', focus: 'lounge', phase: 'p2',
+      options: [
+        { id: 'cream',  name: 'Cream Bouclé ★', hex: '#DFD8C8', rgb: [0.95,0.92,0.86,1] },
+        { id: 'cognac', name: 'Warm Cognac',    hex: '#9D6238', rgb: [0.72,0.45,0.26,1] },
+        { id: 'taupe',  name: 'Oatmeal Taupe',  hex: '#A89D8E', rgb: [0.72,0.67,0.61,1] },
+        { id: 'slate',  name: 'Slate Bouclé',   hex: '#4A5566', rgb: [0.35,0.40,0.48,1] }
+      ]
+    },
+    {
+      key: 'sideTable', label: 'Side Table', focus: 'lounge', phase: 'p2',
+      options: [
+        { id: 'black',  name: 'Matte Black ★', hex: '#16181C', rgb: [0.10,0.11,0.13,1], texKey: null,         shininess: 50, spec: 0.28 },
+        { id: 'walnut', name: 'Warm Walnut',   hex: '#744B30', rgb: [1,1,1,1],          texKey: 'wood_walnut', shininess: 48, spec: 0.24 },
+        { id: 'gold',   name: 'Brushed Gold',  hex: '#C99A2E', rgb: [0.78,0.60,0.22,1], texKey: null,         shininess: 92, spec: 0.68 },
+        { id: 'stone',  name: 'Cream Stone',   hex: '#DDD6CA', rgb: [0.87,0.84,0.79,1], texKey: null,         shininess: 24, spec: 0.12 }
+      ]
+    },
+    {
+      key: 'rug', label: 'Area Rug', focus: 'dollhouse', phase: 'p1',
+      options: [
+        { id: 'oatmeal',  name: 'Oatmeal Taupe ★', hex: '#A39A8E', rugTex: 'rug_oatmeal' },
+        { id: 'ivory',    name: 'Ivory Cream',     hex: '#DDD6C9', rugTex: 'rug_ivory' },
+        { id: 'sand',     name: 'Warm Sand',       hex: '#C4B39B', rugTex: 'rug_sand' },
+        { id: 'charcoal', name: 'Charcoal Mist',   hex: '#464950', rugTex: 'rug_charcoal' }
+      ]
+    },
+    {
+      key: 'desk', label: 'Desk & Shelves', focus: 'alcove', phase: 'p4',
+      options: [
+        { id: 'walnut',   name: 'Warm Walnut ★',   hex: '#744B30', woodTex: 'wood_walnut' },
+        { id: 'oak',      name: 'Natural Oak',     hex: '#B58D63', woodTex: 'wood_oak' },
+        { id: 'espresso', name: 'Smoked Espresso', hex: '#3D291E', woodTex: 'wood_espresso' },
+        { id: 'black',    name: 'Matte Black Ash', hex: '#22252A', woodTex: 'wood_black' }
+      ]
+    },
+    {
+      key: 'shoeCab', label: 'Shoe Cabinet', focus: 'entry', phase: 'p5',
+      options: [
+        { id: 'slate',    name: 'Slate Blue ★',   hex: '#4B5565', body: [0.27,0.31,0.37,1], door: [0.33,0.37,0.44,1] },
+        { id: 'greige',   name: 'Warm Greige',    hex: '#C8C2B8', body: [0.73,0.71,0.67,1], door: [0.80,0.78,0.74,1] },
+        { id: 'ivory',    name: 'Cream Ivory',    hex: '#E2DCD1', body: [0.83,0.80,0.75,1], door: [0.90,0.88,0.83,1] },
+        { id: 'charcoal', name: 'Matte Charcoal', hex: '#282C33', body: [0.15,0.17,0.20,1], door: [0.20,0.22,0.26,1] }
+      ]
+    }
+  ];
 
   const PHASES = [
     {
@@ -381,9 +480,11 @@
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {
     viewDesign: 'after',
-    wallPaint: 'petrol', // 'petrol' (Access's house sample #0D2431!) | 'greige' | 'alabaster'
+    wallPaint: DEFAULT_COLORS.wall, // 'petrol' | 'charcoal' | 'greige' | 'alabaster'
+    colors: { ...DEFAULT_COLORS },
+    sidebarTab: 'colors',           // 'colors' | 'phases'
     mode: '3d',
-    mood: 'day',         // Natural Day default so true Warm Greige / Slate Blue / Silver / Cream colors read accurately!
+    mood: 'day',         // Natural Day default so true Deep Petrol / Slate Blue / Silver / Cream colors read accurately!
     wardrobeOpen: false, wardrobeAnim: 0,
     doorOpen: false,     doorAnim: 0,
     fanOn: !prefersReducedMotion, fanAngle: 0,
@@ -400,6 +501,10 @@
     camPos: [0, 0, 0]
   };
   const hasPhase = (id) => state.viewDesign === 'after' && PHASES.find(p => p.id === id)?.enabled;
+  const getFurnOpt = (key) => {
+    const grp = FURN_PALETTES.find(g => g.key === key);
+    return grp.options.find(o => o.id === state.colors[key]) || grp.options[0];
+  };
 
   // =========================================================================
   // 3. MATRIX MATH
@@ -570,10 +675,11 @@
       }));
     }
     T.wallPetrol    = makePlaster('#0f2a38', true); // Access's Chosen House-Wall Sample (smooth velvety matte #0D2431!)
-    T.wallGreige    = makePlaster('#cfcac0'); // Warm Architectural Greige (comparison swatch)
-    T.wallAlabaster = makePlaster('#eae5dc'); // Soft Linen (comparison swatch)
-    T.wallAccent    = makePlaster('#3c4350', true); // Study Alcove Storm Slate Accent (for light swatches)
-    T.wallWhite     = makePlaster('#eceee9'); // Original White
+    T.wallCharcoal  = makePlaster('#3a424e', true); // Charcoal Slate #363D48
+    T.wallGreige    = makePlaster('#cfcac0');       // Warm Architectural Greige #CFCAC0
+    T.wallAlabaster = makePlaster('#eae5dc');       // Soft Linen #EAE5DC
+    T.wallAccent    = makePlaster('#3c4350', true); // Study Alcove Storm Slate Accent (for light walls)
+    T.wallWhite     = makePlaster('#eceee9');       // Original White
 
     // Existing 40cm Beige Ceramic Floor Tile & Ceiling Panel Grid
     T.beigeTile = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
@@ -604,78 +710,86 @@
       ctx.strokeStyle='rgba(130,134,140,0.45)'; ctx.lineWidth=4; ctx.strokeRect(2,2,w-4,h-4);
     }), true);
 
-    // ACCESS'S BOUGHT BED: Crushed Silver-Grey Marble Velvet (Plain, Diamond-Tufted & Vertical Fluted!)
-    function drawCrushedSilver(ctx, w, h) {
-      ctx.fillStyle = '#7e838a'; ctx.fillRect(0, 0, w, h);
-      for (let i=0; i<2800; i++) {
+    // NEUTRAL CRUSHED-VELVET LUMINANCE BASES (Cleanly tinted to any of 4 Bed Frame colors via uColor!)
+    function drawCrushedNeutral(ctx, w, h) {
+      ctx.fillStyle = '#dcdcdc'; ctx.fillRect(0, 0, w, h);
+      for (let i=0; i<2600; i++) {
         const t = rand();
-        ctx.fillStyle = t>0.65 ? 'rgba(220,224,230,0.22)' : (t<0.35 ? 'rgba(42,46,52,0.24)' : 'rgba(150,156,164,0.16)');
+        ctx.fillStyle = t>0.65 ? 'rgba(255,255,255,0.22)' : (t<0.35 ? 'rgba(52,56,64,0.22)' : 'rgba(180,184,190,0.16)');
         ctx.fillRect(rand()*w, rand()*h, 3+rand()*10, 2+rand()*8);
       }
     }
-    T.crushedSilver = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => drawCrushedSilver(ctx, w, h)));
+    T.crushedSilver = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => drawCrushedNeutral(ctx, w, h)));
     T.silverTufted = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      drawCrushedSilver(ctx, w, h);
-      ctx.strokeStyle = 'rgba(28,31,36,0.65)'; ctx.lineWidth = 3;
+      drawCrushedNeutral(ctx, w, h);
+      ctx.strokeStyle = 'rgba(38,42,48,0.58)'; ctx.lineWidth = 3;
       for (let i=-h; i<w+h; i+=44) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+h,h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(i+h,0); ctx.lineTo(i,h); ctx.stroke(); }
-      ctx.strokeStyle = 'rgba(235,240,245,0.22)'; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.5;
       for (let i=-h; i<w+h; i+=44) { ctx.beginPath(); ctx.moveTo(i+2,0); ctx.lineTo(i+h+2,h); ctx.stroke(); }
     }), true);
     T.silverFluted = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      drawCrushedSilver(ctx, w, h);
+      drawCrushedNeutral(ctx, w, h);
       const n=6, pw=w/n;
       for (let i=0; i<n; i++) {
         const x=i*pw, g=ctx.createLinearGradient(x,0,x+pw,0);
-        g.addColorStop(0.0,'rgba(25,28,34,0.52)'); g.addColorStop(0.28,'rgba(240,244,248,0.24)'); g.addColorStop(0.70,'rgba(240,244,248,0.12)'); g.addColorStop(1.0,'rgba(25,28,34,0.52)');
+        g.addColorStop(0.0,'rgba(36,40,46,0.48)'); g.addColorStop(0.28,'rgba(255,255,255,0.26)'); g.addColorStop(0.70,'rgba(255,255,255,0.12)'); g.addColorStop(1.0,'rgba(36,40,46,0.48)');
         ctx.fillStyle=g; ctx.fillRect(x,0,pw,h);
       }
     }), true);
 
-    // ACCESS'S BOUGHT CURTAINS: Slate Steel-Blue Grommet Curtains (#4B5565, photo_14-40-21.jpg!)
-    T.slateBlueCurtain = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#4e5868'; ctx.fillRect(0, 0, w, h);
-      // Soft satin-matte pleated folds
-      for (let x=0; x<w; x+=28) {
-        const g = ctx.createLinearGradient(x, 0, x+28, 0);
-        g.addColorStop(0.0, 'rgba(18,22,30,0.34)');
-        g.addColorStop(0.35, 'rgba(145,160,185,0.20)');
-        g.addColorStop(0.72, 'rgba(60,70,88,0.06)');
-        g.addColorStop(1.0, 'rgba(18,22,30,0.30)');
-        ctx.fillStyle = g; ctx.fillRect(x, 0, 28, h);
-      }
-      // Silver metal grommet rings across top header (exact photo_14-40-21!)
-      for (let x=18; x<w; x+=36) {
-        ctx.strokeStyle = '#d4dae2'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(x, 16, 7.5, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = '#1d2128'; ctx.beginPath(); ctx.arc(x, 16, 4.5, 0, Math.PI*2); ctx.fill();
-      }
-    }), true);
+    // 4 CURTAIN GROMMET TEXTURES (Keeps metallic silver grommets crisp on all 4 curtain colors!)
+    function makeCurtainTex(baseHex, hiRgba, shRgba) {
+      return uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = baseHex; ctx.fillRect(0, 0, w, h);
+        for (let x=0; x<w; x+=28) {
+          const g = ctx.createLinearGradient(x, 0, x+28, 0);
+          g.addColorStop(0.0, shRgba); g.addColorStop(0.35, hiRgba); g.addColorStop(0.72, 'rgba(0,0,0,0.03)'); g.addColorStop(1.0, shRgba);
+          ctx.fillStyle = g; ctx.fillRect(x, 0, 28, h);
+        }
+        for (let x=18; x<w; x+=36) {
+          ctx.strokeStyle = '#d4dae2'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(x, 16, 7.5, 0, Math.PI*2); ctx.stroke();
+          ctx.fillStyle = '#1d2128'; ctx.beginPath(); ctx.arc(x, 16, 4.5, 0, Math.PI*2); ctx.fill();
+        }
+      }), true);
+    }
+    T.curtain_slate    = makeCurtainTex('#4e5868', 'rgba(145,160,185,0.22)', 'rgba(18,22,30,0.34)');
+    T.curtain_oatmeal  = makeCurtainTex('#c9bfaf', 'rgba(255,252,246,0.26)', 'rgba(92,82,68,0.22)');
+    T.curtain_ivory    = makeCurtainTex('#e6e1d8', 'rgba(255,255,255,0.32)', 'rgba(125,118,108,0.18)');
+    T.curtain_charcoal = makeCurtainTex('#2b2f37', 'rgba(120,128,140,0.18)', 'rgba(10,12,16,0.38)');
 
-    // ACCESS'S BOUGHT CHAIR: Warm Cream/Ivory Nubby Bouclé Fabric (#DFD8C8, photo_14-41-07.jpg!)
+    // NEUTRAL NUBBY BOUCLÉ BASE (Cleanly tinted to any of 4 Lounge Chair colors!)
     T.creamBoucle = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#dfd8c8'; ctx.fillRect(0, 0, w, h);
-      for (let i=0; i<3600; i++) {
+      ctx.fillStyle = '#eceae4'; ctx.fillRect(0, 0, w, h);
+      for (let i=0; i<3400; i++) {
         const t = rand();
-        ctx.fillStyle = t>0.55 ? 'rgba(255,252,244,0.35)' : 'rgba(130,118,98,0.22)';
+        ctx.fillStyle = t>0.55 ? 'rgba(255,255,255,0.32)' : 'rgba(110,104,94,0.20)';
         ctx.fillRect(rand()*w, rand()*h, 2+rand()*3, 2+rand()*3);
       }
     }));
 
-    // Coordinated Future Pieces: Oatmeal-Taupe Rug, Crisp Ivory Duvet, Ivory/Slate Zebra Blind, Walnut, Wardrobe, Doors
-    T.oatmealRug = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#a39a8e'; ctx.fillRect(0, 0, w, h);
-      for (let y=0; y<h; y+=4) for (let x=0; x<w; x+=8) {
-        ctx.fillStyle = (x+y)%16===0 ? '#bcb3a7' : ((x+y)%8===0 ? '#8c8479' : '#9c9387');
-        ctx.fillRect(x, y, 6, 3);
-      }
-      ctx.strokeStyle = '#48515f'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, w-20, h-20); // subtle slate-blue border tying to curtains!
-      ctx.strokeStyle = '#756e64'; ctx.lineWidth = 3; ctx.strokeRect(2, 2, w-4, h-4);
-    }), true);
+    // 4 WOVEN AREA RUG TEXTURES (Strict power-of-2 256x256)
+    function makeRugTex(field, hi, lo, mid, border, outer) {
+      return uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = field; ctx.fillRect(0, 0, w, h);
+        for (let y=0; y<h; y+=4) for (let x=0; x<w; x+=8) {
+          ctx.fillStyle = (x+y)%16===0 ? hi : ((x+y)%8===0 ? lo : mid);
+          ctx.fillRect(x, y, 6, 3);
+        }
+        ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.strokeRect(10, 10, w-20, h-20);
+        ctx.strokeStyle = outer;  ctx.lineWidth = 3; ctx.strokeRect(2, 2, w-4, h-4);
+      }), true);
+    }
+    T.rug_oatmeal  = makeRugTex('#a39a8e','#bcb3a7','#8c8479','#9c9387','#48515f','#756e64');
+    T.rug_ivory    = makeRugTex('#ddd6c9','#eee8dd','#c5bdb0','#d5cebf','#363c46','#a89f92');
+    T.rug_sand     = makeRugTex('#c4b39b','#d9cab3','#a8977f','#bba990','#4e3626','#8c7a62');
+    T.rug_charcoal = makeRugTex('#464950','#666a74','#32353c','#3f4249','#c9bfaf','#25282e');
 
+    // NEUTRAL QUILTED DUVET BASE (Cleanly tinted to any of 4 Bedding Set colors!)
     T.ivoryDuvet = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#eeebe4'; ctx.fillRect(0, 0, w, h);
-      for (let i=0; i<500; i++) { ctx.fillStyle = rand()>0.5?'rgba(255,255,255,0.06)':'rgba(120,114,104,0.04)'; ctx.fillRect(rand()*w, rand()*h, 8+rand()*12, 4+rand()*6); }
-      ctx.strokeStyle = 'rgba(140,136,128,0.16)'; ctx.lineWidth = 2;
+      ctx.fillStyle = '#f5f4f1'; ctx.fillRect(0, 0, w, h);
+      for (let i=0; i<500; i++) { ctx.fillStyle = rand()>0.5?'rgba(255,255,255,0.08)':'rgba(100,96,90,0.05)'; ctx.fillRect(rand()*w, rand()*h, 8+rand()*12, 4+rand()*6); }
+      ctx.strokeStyle = 'rgba(110,108,104,0.16)'; ctx.lineWidth = 2;
       for (let y=36; y<h; y+=48) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
     }));
 
@@ -687,18 +801,33 @@
       }
     }), true);
 
-    T.zebraSlate = uploadTex(gl, mkCanvas(256, 512, (ctx, w, h) => {
-      const n=12, sh=h/n;
-      for (let i=0; i<n; i++) {
-        ctx.fillStyle = '#48515f'; ctx.fillRect(0, i*sh, w, sh*0.46); // slate-blue bands matching curtains!
-        ctx.fillStyle = '#efece6'; ctx.fillRect(0, i*sh+sh*0.46, w, sh*0.54);
-      }
-    }), true);
+    // 4 MATCHING DAY/NIGHT ZEBRA BLIND TEXTURES (256x512)
+    function makeZebraTex(bandHex) {
+      return uploadTex(gl, mkCanvas(256, 512, (ctx, w, h) => {
+        const n=12, sh=h/n;
+        for (let i=0; i<n; i++) {
+          ctx.fillStyle = bandHex;   ctx.fillRect(0, i*sh, w, sh*0.46);
+          ctx.fillStyle = '#efece6'; ctx.fillRect(0, i*sh+sh*0.46, w, sh*0.54);
+        }
+      }), true);
+    }
+    T.zebra_slate    = makeZebraTex('#48515f');
+    T.zebra_oatmeal  = makeZebraTex('#b8ad9c');
+    T.zebra_ivory    = makeZebraTex('#d4cec3');
+    T.zebra_charcoal = makeZebraTex('#272b33');
 
-    T.walnut = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#744b30'; ctx.fillRect(0, 0, w, h);
-      for (let y=0; y<h; y+=4) { ctx.fillStyle = y%8===0?'rgba(42,22,12,0.18)':'rgba(175,120,82,0.12)'; ctx.fillRect(0,y,w,3); }
-    }));
+    // 4 WOOD GRAIN TEXTURES FOR DESK, SHELVES & OPTIONAL SIDE TABLE (256x256)
+    function makeWoodTex(base, dk, lt) {
+      return uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+        for (let y=0; y<h; y+=4) { ctx.fillStyle = y%8===0 ? dk : lt; ctx.fillRect(0,y,w,3); }
+      }));
+    }
+    T.wood_walnut   = makeWoodTex('#744b30', 'rgba(42,22,12,0.18)',  'rgba(175,120,82,0.12)');
+    T.wood_oak      = makeWoodTex('#b58d63', 'rgba(110,76,42,0.15)', 'rgba(235,205,165,0.14)');
+    T.wood_espresso = makeWoodTex('#3d291e', 'rgba(18,10,6,0.24)',   'rgba(110,76,54,0.12)');
+    T.wood_black    = makeWoodTex('#22252a', 'rgba(8,10,12,0.28)',   'rgba(78,84,96,0.12)');
+    T.walnut        = T.wood_walnut;
     T.wardrobeWood = uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
       ctx.fillStyle = '#794b2f'; ctx.fillRect(0, 0, w, h);
       const bands=[[0,22,'#6b3f25'],[22,16,'#8d5b3b'],[38,16,'#5c341d'],[54,24,'#825234'],[78,18,'#9c6946'],[96,20,'#663c23'],[116,22,'#875637'],[138,16,'#56301a'],[154,24,'#946241'],[178,20,'#724429'],[198,20,'#8b593a'],[218,16,'#5e361f'],[234,22,'#825133']];
@@ -808,8 +937,8 @@
   function shadowQuad(x,z,w,d,a=0.72){ plane(x, 0.004, z, w, d, [1,1,1,a], { tex:texs.softShadow, transparent:true, ao:0, spec:0 }); }
   function hingedBox(hx,hz,lcx,y,lcz,w,h,d,ang,color,e={}){ const c=Math.cos(ang),s=Math.sin(ang); box(hx+lcx*c+lcz*s, y, hz-lcx*s+lcz*c, w,h,d, color, { ...e, ry:ang }); }
 
-  // Helper: Build Access's Bought Cream Bouclé A-Frame Curved Lounge Chair (photo_14-41-07.jpg!)
-  function drawBoucleChair(cx, cz, yaw) {
+  // Helper: Build Access's Bought Cream Bouclé A-Frame Curved Lounge Chair (tintable to any of 4 colors!)
+  function drawBoucleChair(cx, cz, yaw, chairRgb=[0.95,0.92,0.86,1]) {
     shadowQuad(cx, cz, 0.80, 0.78, 0.62);
     const pt = (lx, ly, lz) => {
       const c=Math.cos(yaw), s=Math.sin(yaw);
@@ -832,10 +961,10 @@
     p = pt(0, 0.32, -0.15); box(p[0], p[1], p[2], 0.58, 0.040, 0.044, blk, { ry:yaw });
     p = pt(0, 0.32,  0.15); box(p[0], p[1], p[2], 0.58, 0.040, 0.044, blk, { ry:yaw });
 
-    // Plush Warm Cream Bouclé Seat Cushion
+    // Plush Bouclé Seat Cushion
     p = pt(0, 0.42, 0.02);
-    box(p[0], p[1], p[2], 0.57, 0.14, 0.54, [1,1,1,1], { tex:texs.creamBoucle, ry:yaw, shininess:8, spec:0.03 });
-    // Smooth Continuous Curved Wraparound Cream Bouclé Barrel Backrest (9 flush overlapping segments, uniform height!)
+    box(p[0], p[1], p[2], 0.57, 0.14, 0.54, chairRgb, { tex:texs.creamBoucle, ry:yaw, shininess:8, spec:0.03 });
+    // Smooth Continuous Curved Wraparound Bouclé Barrel Backrest (9 flush overlapping segments, uniform height!)
     const segs = 9;
     for (let i=0; i<segs; i++) {
       const a = -Math.PI*0.54 + (i/(segs-1)) * (Math.PI*1.08);
@@ -843,7 +972,7 @@
       const lx = Math.sin(a) * r;
       const lz = 0.01 - Math.cos(a) * r;
       p = pt(lx, 0.615, lz);
-      box(p[0], p[1], p[2], 0.145, 0.265, 0.095, [1,1,1,1], { tex:texs.creamBoucle, ry: yaw - a, shininess:8, spec:0.03 });
+      box(p[0], p[1], p[2], 0.145, 0.265, 0.095, chairRgb, { tex:texs.creamBoucle, ry: yaw - a, shininess:8, spec:0.03 });
     }
   }
 
@@ -866,24 +995,37 @@
 
     const isEve = state.mood === 'evening', isDay = state.mood === 'day';
     const paintCfg = PAINTS[state.wallPaint] || PAINTS.petrol;
-    const wallTex = p1 ? (state.wallPaint==='petrol' ? texs.wallPetrol : (state.wallPaint==='greige' ? texs.wallGreige : texs.wallAlabaster)) : texs.wallWhite;
+    const wallTex = p1 ? texs[paintCfg.texKey] : texs.wallWhite;
     const wallCol = p1 ? paintCfg.col : [0.97, 0.98, 0.96, 1.0];
-    const alcDeskWallTex = (p1 && p4 && state.wallPaint!=='petrol') ? texs.wallAccent : wallTex; // Deep Petrol covers ALL walls cleanly!
+    const alcDeskWallTex = (p1 && p4 && !paintCfg.allWalls) ? texs.wallAccent : wallTex;
     const skirtCol = p1 ? paintCfg.skirt : [0.78, 0.71, 0.63, 1.0];
     const tWall = 0.12, alcW = R.ALC_X2 - R.ALC_X1;
     const ledGlow = isEve ? [1.16, 0.62, 0.22] : [0.76, 0.44, 0.18];
     const blkMetal = [0.10, 0.11, 0.13, 1.0];
     const goldMetal = [0.80, 0.62, 0.22, 1.0];
 
-    // A. FLOORS & OATMEAL-TAUPE WOVEN AREA RUG
+    // Live Independent Furniture Color Selections
+    const bedFrameCol = getFurnOpt('bedFrame');
+    const beddingCol  = getFurnOpt('bedding');
+    const curtCol     = getFurnOpt('curtains');
+    const chairCol    = getFurnOpt('chair');
+    const tblCol      = getFurnOpt('sideTable');
+    const rugCol      = getFurnOpt('rug');
+    const deskCol     = getFurnOpt('desk');
+    const shoeCol     = getFurnOpt('shoeCab');
+    const curtTex     = texs[curtCol.curtTex];
+    const zebraTex    = texs[curtCol.zebraTex];
+    const rugTex      = texs[rugCol.rugTex];
+    const deskWoodTex = texs[deskCol.woodTex];
+
+    // A. FLOORS & CUSTOMIZABLE WOVEN AREA RUG
     box(R.W/2, -0.056, R.D/2, R.W+0.24, 0.10, R.D+0.24, [0.34,0.33,0.32,1], { ao:0.2 });
     plane(R.W/2, 0, R.D/2, R.W, R.D, [1,1,1,1], { tex:texs.beigeTile, uvScale:[R.W/0.40, R.D/0.40], shininess:28, spec:0.12, ao:0.32 });
     box(R.ALC_X1+alcW/2, -0.056, R.ALC_Z2/2, alcW+0.20, 0.10, R.ALC_Z2+0.24, [0.34,0.33,0.32,1], { ao:0.2 });
     plane(R.ALC_X1+alcW/2, 0, R.ALC_Z2/2, alcW, R.ALC_Z2, [1,1,1,1], { tex:texs.beigeTile, uvScale:[alcW/0.40, R.ALC_Z2/0.40], shininess:28, spec:0.12, ao:0.34 });
 
     if (p1) {
-      // 1.90 x 1.35m Warm Oatmeal-Taupe Woven Area Rug with Slate Border anchoring Bed Foot, TV & Bouclé Chair!
-      box(1.78, 0.008, 1.34, 1.90, 0.012, 1.35, [1,1,1,1], { tex:texs.oatmealRug, shininess:8, spec:0.03, ao:0.26 });
+      box(1.78, 0.008, 1.34, 1.90, 0.012, 1.35, [1,1,1,1], { tex:rugTex, shininess:8, spec:0.03, ao:0.26 });
     }
 
     // B. NORTH TV FEATURE WALL (KEEPS EXISTING CARRARA MARBLE, FLUTED SLATS, 43" TV & FLOATING CONSOLE!)
@@ -947,10 +1089,10 @@
         sphere(1.69, 0.97, 0.23, 0.13, 0.12, 0.13, [0.88,0.18,0.18,1]);
       }
 
-      // Tall North-East Passage Curtain: Access's BOUGHT Slate Steel-Blue Grommet Curtain!
+      // Tall North-East Passage Curtain (Customizable via Curtains & Blind switcher!)
       if (p1) {
         cyl(2.56, 2.66, 0.065, 0.022, 1.28, 0.022, blkMetal, { rz:Math.PI/2, shininess:65, spec:0.4 });
-        box(2.57, 1.35, 0.072, 1.18, 2.68, 0.055, [1,1,1,1], { tex:texs.slateBlueCurtain, shininess:16, spec:0.08 });
+        box(2.57, 1.35, 0.072, 1.18, 2.68, 0.055, [1,1,1,1], { tex:curtTex, shininess:16, spec:0.08 });
       } else {
         cyl(2.54, 2.53, 0.06, 0.022, 1.32, 0.022, blkMetal, { rz:Math.PI/2 });
         box(2.57, 1.27, 0.07, 1.18, 2.50, 0.05, [1,1,1,1], { tex:texs.damaskOld, spec:0.04 });
@@ -989,11 +1131,11 @@
       box(1.165, 1.60, R.D+0.04, 1.63, 1.30, 0.02, [0.96,0.95,0.92,1], { emissive:isDay?[0.94,0.92,0.86]:(isEve?[0.02,0.03,0.06]:[0.78,0.80,0.84]) });
 
       if (p1) {
-        // Access's BOUGHT Slate Steel-Blue Grommet Curtains on Matte-Black Rod + Ivory Voile Sheer Center!
+        // South Window Grommet Curtains (Customizable) on Matte-Black Rod + Ivory Voile Sheer Center!
         cyl(1.14, 2.66, R.D - 0.08, 0.022, 2.12, 0.022, blkMetal, { rz:Math.PI/2, shininess:65, spec:0.4 });
         box(1.14, 1.35, R.D - 0.055, 1.72, 2.68, 0.022, [1,1,1,1], { tex:texs.ivorySheer, emissive:isDay?[0.24,0.23,0.21]:[0.02,0.02,0.03], spec:0.03 });
-        box(0.38, 1.35, R.D - 0.095, 0.50, 2.68, 0.055, [1,1,1,1], { tex:texs.slateBlueCurtain, shininess:16, spec:0.08 });
-        box(1.90, 1.35, R.D - 0.095, 0.50, 2.68, 0.055, [1,1,1,1], { tex:texs.slateBlueCurtain, shininess:16, spec:0.08 });
+        box(0.38, 1.35, R.D - 0.095, 0.50, 2.68, 0.055, [1,1,1,1], { tex:curtTex, shininess:16, spec:0.08 });
+        box(1.90, 1.35, R.D - 0.095, 0.50, 2.68, 0.055, [1,1,1,1], { tex:curtTex, shininess:16, spec:0.08 });
       } else {
         cyl(1.26, 2.39, R.D-0.06, 0.022, 2.12, 0.022, blkMetal, { rz:Math.PI/2 });
         box(1.16, 1.20, R.D-0.07, 1.84, 2.36, 0.055, [1,1,1,1], { tex:texs.damaskOld, emissive:isDay?[0.18,0.16,0.13]:[0,0,0] });
@@ -1017,11 +1159,11 @@
       box(2.78, 1.44, R.D-0.016, 0.16, 0.09, 0.020, p1?[0.30,0.33,0.38,1]:[0.94,0.95,0.96,1]);
 
       if (p5) {
-        // Phase 5: Slim 86x20x82cm Warm-Greige/Slate & Walnut 3-Tier Entry Shoe Cabinet + Brushed-Gold Pulls (Z: 3.19..3.39 -> 100% clears open door!)
-        box(2.54, 0.41, R.D - 0.11, 0.86, 0.80, 0.20, [0.28,0.32,0.38,1], { shininess:28, spec:0.14 });
-        box(2.54, 0.82, R.D - 0.11, 0.88, 0.028, 0.21, [1,1,1,1], { tex:texs.walnut, shininess:48, spec:0.24 });
+        // Phase 5: Slim 86x20x82cm 3-Tier Entry Shoe Cabinet + Walnut Top + Brushed-Gold Pulls (Customizable doors!)
+        box(2.54, 0.41, R.D - 0.11, 0.86, 0.80, 0.20, shoeCol.body, { shininess:28, spec:0.14 });
+        box(2.54, 0.82, R.D - 0.11, 0.88, 0.028, 0.21, [1,1,1,1], { tex:deskWoodTex, shininess:48, spec:0.24 });
         for (const dy of [0.16, 0.42, 0.68]) {
-          box(2.54, dy, R.D - 0.215, 0.80, 0.22, 0.016, [0.33,0.37,0.44,1]);
+          box(2.54, dy, R.D - 0.215, 0.80, 0.22, 0.016, shoeCol.door);
           box(2.54, dy + 0.07, R.D - 0.228, 0.18, 0.014, 0.014, goldMetal, { shininess:90, spec:0.68 });
         }
         cyl(2.38, 0.855, R.D - 0.12, 0.11, 0.04, 0.11, blkMetal);
@@ -1065,7 +1207,7 @@
     if (showNorth) box(R.ALC_X1+alcW/2, R.H/2, -tWall/2, alcW+tWall*2, R.H, tWall, wallCol, { tex:wallTex });
     if (showAlcSouth) {
       box(R.ALC_X1+alcW/2, R.H/2, R.ALC_Z2+tWall/2, alcW+tWall*2, R.H, tWall, [0.98,0.98,1,1], { tex:alcDeskWallTex, uvScale:[1.5,2.0] });
-      box(R.ALC_X1+alcW/2, 0.048, R.ALC_Z2-0.007, alcW, 0.096, 0.014, (p1&&p4&&state.wallPaint!=='petrol')?[0.24,0.27,0.32,1]:skirtCol);
+      box(R.ALC_X1+alcW/2, 0.048, R.ALC_Z2-0.007, alcW, 0.096, 0.014, (p1&&p4&&!paintCfg.allWalls)?[0.24,0.27,0.32,1]:skirtCol);
     }
     if (showAlcEast) {
       box(R.ALC_X2+tWall/2, R.H/2, 0.36, tWall, R.H, 0.72, wallCol, { tex:wallTex });
@@ -1079,19 +1221,19 @@
       for (const by of [1.18,1.44,1.72,2.00]) box(R.ALC_X2-0.008, by, 1.22, 0.018, 0.02, 1.00, [0.68,0.70,0.74,1]);
 
       if (p4) {
-        // Inside-Mount Ivory & Slate-Blue Zebra Blind matching Access's curtains!
+        // Inside-Mount Day/Night Zebra Blind (Synced to Curtains & Blind color!)
         box(R.ALC_X2-0.032, 2.23, 1.22, 0.046, 0.046, 1.00, blkMetal);
-        box(R.ALC_X2-0.026, 1.66, 1.22, 0.016, 1.12, 0.98, [1,1,1,1], { tex:texs.zebraSlate, emissive:isDay?[0.22,0.23,0.25]:[0,0,0], spec:0.04 });
+        box(R.ALC_X2-0.026, 1.66, 1.22, 0.016, 1.12, 0.98, [1,1,1,1], { tex:zebraTex, emissive:isDay?[0.22,0.23,0.25]:[0,0,0], spec:0.04 });
       } else {
         cyl(R.ALC_X2-0.06, 2.31, 1.26, 0.02, 1.28, 0.02, blkMetal, { rx:Math.PI/2 });
-        box(R.ALC_X2-0.075, 1.18, 0.80, 0.048, 2.26, 0.32, [1,1,1,1], { tex:p1?texs.slateBlueCurtain:texs.damaskOld });
-        box(R.ALC_X2-0.075, 1.18, 1.72, 0.048, 2.26, 0.32, [1,1,1,1], { tex:p1?texs.slateBlueCurtain:texs.damaskOld });
+        box(R.ALC_X2-0.075, 1.18, 0.80, 0.048, 2.26, 0.32, [1,1,1,1], { tex:p1?curtTex:texs.damaskOld });
+        box(R.ALC_X2-0.075, 1.18, 1.72, 0.048, 2.26, 0.32, [1,1,1,1], { tex:p1?curtTex:texs.damaskOld });
       }
 
       // Kept Split AC + AVS Voltage Protector
       box(R.ALC_X2-0.115, 2.54, 1.24, 0.22, 0.27, 0.88, [0.91,0.90,0.85,1], { shininess:48, spec:0.24 });
       box(R.ALC_X2-0.226, 2.46, 1.24, 0.012, 0.045, 0.80, [0.22,0.23,0.25,1]);
-      box(R.ALC_X2-0.016, 2.44, 1.94, 0.02, 0.82, 0.022, p1?(state.wallPaint==='petrol'?[0.08,0.20,0.27,1]:[0.68,0.66,0.62,1]):[0.92,0.93,0.94,1]);
+      box(R.ALC_X2-0.016, 2.44, 1.94, 0.02, 0.82, 0.022, p1?paintCfg.conduit:[0.92,0.93,0.94,1]);
       box(R.ALC_X2-0.045, 2.02, 1.92, 0.07, 0.18, 0.11, [0.90,0.91,0.93,1]);
       box(R.ALC_X2-0.084, 2.06, 1.92, 0.006, 0.022, 0.048, [1.0,0.14,0.10,1], { emissive:[1.3,0.12,0.08] });
       if (!p4) torus(R.ALC_X2-0.04, 1.85, 1.93, 0.13, [0.14,0.15,0.16,1], { ry:Math.PI/2, sz:0.06 });
@@ -1127,9 +1269,9 @@
     hingedBox(4.85, 0.58, -0.245, 1.055, 0, 0.49, 2.01, 0.024, wA*1.15, [1,1,1,1], { tex:texs.wardrobeWood, shininess:60, spec:0.32 });
     hingedBox(4.85, 0.58, -0.42, 1.24, 0.024, 0.016, pullH, 0.022, wA*1.15, pullCol, { shininess:85, spec:0.55 });
 
-    // PHASE 4: CUSTOM 1.50m WALNUT EXECUTIVE DESK + 2-ROW SHELVES (vs Original Green Desk)
+    // PHASE 4: CUSTOM 1.50m EXECUTIVE DESK + 2-ROW SHELVES (Customizable wood finish!)
     if (p4) {
-      box(4.21, 0.74, 1.72, 1.50, 0.038, 0.56, [1,1,1,1], { tex:texs.walnut, shininess:48, spec:0.25 });
+      box(4.21, 0.74, 1.72, 1.50, 0.038, 0.56, [1,1,1,1], { tex:deskWoodTex, shininess:48, spec:0.25 });
       for (const lx of [3.56, 4.86]) {
         box(lx, 0.36, 1.72, 0.052, 0.72, 0.052, blkMetal);
         box(lx, 0.018, 1.72, 0.06, 0.032, 0.50, blkMetal);
@@ -1152,11 +1294,11 @@
       sphere(4.76, 0.92, 1.84, 0.15, 0.14, 0.15, [0.24,0.44,0.24,1]);
 
       if (showAlcSouth) {
-        box(4.22, 1.54, 1.89, 1.36, 0.036, 0.22, [1,1,1,1], { tex:texs.walnut, shininess:44, spec:0.22 });
+        box(4.22, 1.54, 1.89, 1.36, 0.036, 0.22, [1,1,1,1], { tex:deskWoodTex, shininess:44, spec:0.22 });
         box(4.22, 1.518, 1.94, 1.28, 0.010, 0.022, [1,0.68,0.32,1], { emissive:ledGlow, ao:0 });
         [[0.30,0.35,0.42,1],[0.86,0.83,0.77,1],[0.76,0.60,0.28,1],[0.20,0.24,0.30,1],[0.62,0.58,0.52,1]].forEach((c,i)=>box(3.66+i*0.052,1.66,1.89,0.038,0.20+(i%3)*0.025,0.16,c));
         cyl(4.68, 1.64, 1.89, 0.09, 0.16, 0.09, [0.85,0.82,0.76,1]);
-        box(4.22, 1.94, 1.89, 1.36, 0.036, 0.22, [1,1,1,1], { tex:texs.walnut, shininess:44, spec:0.22 });
+        box(4.22, 1.94, 1.89, 1.36, 0.036, 0.22, [1,1,1,1], { tex:deskWoodTex, shininess:44, spec:0.22 });
         for (const bx of [3.78,4.22,4.66]) {
           box(bx, 2.08, 1.89, 0.28, 0.24, 0.20, [0.80,0.77,0.71,1]); // warm oatmeal-linen storage cubes popping cleanly off Slate wall!
           box(bx, 2.08, 1.786, 0.08, 0.022, 0.01, goldMetal);
@@ -1186,52 +1328,47 @@
 
     // G. SW SLEEP CORNER — TRUE NORTH-SOUTH ORIENTATION (HEADREST AGAINST SOUTH WINDOW!)
     if (p2) {
-      // === ACCESS'S BOUGHT SILVER-GREY CRUSHED-VELVET & GOLD BED FRAME (photo_14-41-01.jpg!) ===
-      // Footprint: X [0.04..1.70] (W 1.66m), Z [1.32..3.38] (L 2.06m), Headboard at Z=3.30..3.38 facing North (-Z)!
-      const bx = 0.87;
+      // === ACCESS'S BOUGHT LUXURY VELVET & GOLD BED FRAME (Independently tintable to 4 colors!) ===
+      const bx = 0.87, bfRgb = bedFrameCol.rgb;
       shadowQuad(bx, 2.35, 1.82, 2.20, 0.72);
       // 4 Angled Gold/Honey Corner Feet
       for (const [fx, fz] of [[0.10,1.38],[1.64,1.38],[0.10,3.30],[1.64,3.30]]) cyl(fx, 0.04, fz, 0.055, 0.08, 0.055, goldMetal, { shininess:85, spec:0.55 });
-      // Thick Padded Silver-Grey Crushed Velvet Side Rails (Left X=0.09, Right X=1.65)
-      box(0.09, 0.25, 2.34, 0.10, 0.34, 1.98, [1,1,1,1], { tex:texs.crushedSilver, uvScale:[1,3], shininess:22, spec:0.14 });
-      box(1.65, 0.25, 2.34, 0.10, 0.34, 1.98, [1,1,1,1], { tex:texs.crushedSilver, uvScale:[1,3], shininess:22, spec:0.14 });
+      // Thick Padded Velvet Side Rails (Left X=0.09, Right X=1.65)
+      box(0.09, 0.25, 2.34, 0.10, 0.34, 1.98, bfRgb, { tex:texs.crushedSilver, uvScale:[1,3], shininess:22, spec:0.14 });
+      box(1.65, 0.25, 2.34, 0.10, 0.34, 1.98, bfRgb, { tex:texs.crushedSilver, uvScale:[1,3], shininess:22, spec:0.14 });
       // Sculpted Vertical-Channel Footboard (North end Z=1.36) + Brushed Gold Horizontal Trim Bars!
-      box(bx, 0.26, 1.36, 1.66, 0.36, 0.11, [1,1,1,1], { tex:texs.silverFluted, shininess:24, spec:0.16 });
-      box(0.42, 0.15, 1.302, 0.56, 0.022, 0.014, goldMetal, { shininess:95, spec:0.75 }); // left gold footboard accent bar
-      box(1.32, 0.15, 1.302, 0.56, 0.022, 0.014, goldMetal, { shininess:95, spec:0.75 }); // right gold footboard accent bar
+      box(bx, 0.26, 1.36, 1.66, 0.36, 0.11, bfRgb, { tex:texs.silverFluted, shininess:24, spec:0.16 });
+      box(0.42, 0.15, 1.302, 0.56, 0.022, 0.014, goldMetal, { shininess:95, spec:0.75 });
+      box(1.32, 0.15, 1.302, 0.56, 0.022, 0.014, goldMetal, { shininess:95, spec:0.75 });
 
       // ICONIC 2-TIER LUXURY HEADBOARD AT SOUTH WINDOW WALL (Z = 3.28..3.38)!
-      // Lower Tier: Full-width Diamond-Tufted Crushed Silver-Grey Velvet Cushion + Top/Bottom Brushed Gold Piping!
-      box(bx, 0.62, 3.30, 1.66, 0.44, 0.14, [1,1,1,1], { tex:texs.silverTufted, shininess:26, spec:0.18 });
-      box(bx, 0.845, 3.225, 1.66, 0.018, 0.018, goldMetal, { shininess:95, spec:0.75 }); // upper gold horizontal piping
-      box(bx, 0.405, 3.225, 1.66, 0.018, 0.018, goldMetal, { shininess:95, spec:0.75 }); // lower gold horizontal piping
-      // Upper Tier: Left & Right Vertical-Fluted Silver-Velvet Wings flanking Central Recessed Honey-Wood Cubby Niche!
-      box(0.37, 1.04, 3.31, 0.66, 0.38, 0.14, [1,1,1,1], { tex:texs.silverFluted, shininess:26, spec:0.18 }); // West upper wing
-      box(1.37, 1.04, 3.31, 0.66, 0.38, 0.14, [1,1,1,1], { tex:texs.silverFluted, shininess:26, spec:0.18 }); // East upper wing
-      // Central Recessed Warm Honey-Wood Headboard Cubby Niche (photo_14-41-01.jpg!)
-      box(bx, 1.02, 3.34, 0.34, 0.34, 0.08, [0.56,0.32,0.14,1], { shininess:48, spec:0.26 }); // honey wood cubby back
-      box(bx, 0.87, 3.30, 0.34, 0.026, 0.14, [0.62,0.36,0.16,1]); // cubby shelf bottom
-      box(bx, 1.17, 3.29, 0.32, 0.012, 0.02, [1,0.78,0.42,1], { emissive:ledGlow }); // warm mini LED tucked inside niche!
+      box(bx, 0.62, 3.30, 1.66, 0.44, 0.14, bfRgb, { tex:texs.silverTufted, shininess:26, spec:0.18 });
+      box(bx, 0.845, 3.225, 1.66, 0.018, 0.018, goldMetal, { shininess:95, spec:0.75 });
+      box(bx, 0.405, 3.225, 1.66, 0.018, 0.018, goldMetal, { shininess:95, spec:0.75 });
+      box(0.37, 1.04, 3.31, 0.66, 0.38, 0.14, bfRgb, { tex:texs.silverFluted, shininess:26, spec:0.18 });
+      box(1.37, 1.04, 3.31, 0.66, 0.38, 0.14, bfRgb, { tex:texs.silverFluted, shininess:26, spec:0.18 });
+      // Central Recessed Warm Honey-Wood Headboard Cubby Niche
+      box(bx, 1.02, 3.34, 0.34, 0.34, 0.08, [0.56,0.32,0.14,1], { shininess:48, spec:0.26 });
+      box(bx, 0.87, 3.30, 0.34, 0.026, 0.14, [0.62,0.36,0.16,1]);
+      box(bx, 1.17, 3.29, 0.32, 0.012, 0.02, [1,0.78,0.42,1], { emissive:ledGlow });
 
-      // Coordinated Bedding: Crisp Ivory Hotel Duvet + Slate Steel-Blue Accent Pillows (matching curtains!) + Taupe Knit Throw!
-      box(bx, 0.45, 2.34, 1.50, 0.24, 1.88, [0.94,0.92,0.88,1]); // mattress base
-      box(bx, 0.49, 2.18, 1.54, 0.22, 1.56, [1,1,1,1], { tex:texs.ivoryDuvet, shininess:8, spec:0.04 }); // crisp ivory duvet
-      box(bx, 0.51, 1.66, 1.56, 0.21, 0.52, [0.58,0.54,0.49,1], { spec:0.05 }); // warm oatmeal-taupe knit foot throw
-      // 2 Rear Ivory Pillows + 2 Front Slate Steel-Blue Pillows (directly matching his curtains!) + Cream Bouclé Lumbar!
+      // Customizable Bedding Set (Duvet + Accent Pillows + Foot Throw!)
+      box(bx, 0.45, 2.34, 1.50, 0.24, 1.88, [0.94,0.92,0.88,1]);
+      box(bx, 0.49, 2.18, 1.54, 0.22, 1.56, beddingCol.duvet, { tex:texs.ivoryDuvet, shininess:8, spec:0.04 });
+      box(bx, 0.51, 1.66, 1.56, 0.21, 0.52, beddingCol.throwCol, { spec:0.05 });
       for (const px of [0.52, 1.22]) {
         box(px, 0.72, 3.12, 0.60, 0.30, 0.18, [0.92,0.90,0.86,1], { rx:0.20 });
-        box(px, 0.68, 2.98, 0.54, 0.25, 0.16, [0.30,0.35,0.42,1], { rx:0.26 }); // slate steel-blue accent pillows!
+        box(px, 0.68, 2.98, 0.54, 0.25, 0.16, beddingCol.pillow, { rx:0.26 });
       }
-      box(bx, 0.65, 2.86, 0.52, 0.18, 0.14, [1,1,1,1], { tex:texs.creamBoucle, rx:0.18 }); // cream bouclé lumbar pillow tying to chair!
+      box(bx, 0.65, 2.86, 0.52, 0.18, 0.14, chairCol.rgb, { tex:texs.creamBoucle, rx:0.18 });
 
-      // === ACCESS'S BOUGHT CREAM BOUCLÉ A-FRAME ACCENT CHAIR + ROUND MATTE-BLACK DRUM SIDE TABLE (photo_14-41-07.jpg!) ===
-      // Placed in the wide 1.50m East lounge zone — 100% clear of Alcove entrance (Z=0.58..1.30) AND Entry Door (Z=2.35..3.18)!
-      drawBoucleChair(2.54, 1.68, -2.52); // angled cleanly NW facing TV & room center!
-      // Companion Round Matte-Black Drum Side Table (Ø 44 x H 48cm) nestled right between Bouclé Chair & Bed!
+      // === BOUCLÉ A-FRAME ACCENT CHAIR + ROUND DRUM SIDE TABLE (Each independently customizable!) ===
+      drawBoucleChair(2.54, 1.68, -2.52, chairCol.rgb);
       const tx = 2.00, tz = 2.02;
       shadowQuad(tx, tz, 0.56, 0.56, 0.58);
-      cyl(tx, 0.22, tz, 0.24, 0.44, 0.24, blkMetal, { shininess:42, spec:0.24 }); // sculptural fluted drum pedestal
-      cyl(tx, 0.455, tz, 0.44, 0.032, 0.44, blkMetal, { shininess:55, spec:0.32 }); // matte-black tabletop
+      const tblTex = tblCol.texKey ? texs[tblCol.texKey] : null;
+      cyl(tx, 0.22, tz, 0.24, 0.44, 0.24, tblCol.rgb, { tex:tblTex, shininess:tblCol.shininess, spec:tblCol.spec });
+      cyl(tx, 0.455, tz, 0.44, 0.032, 0.44, tblCol.rgb, { tex:tblTex, shininess:tblCol.shininess+6, spec:tblCol.spec+0.04 });
       // Warm Frosted-Glass Mushroom Lamp on the Matte-Black Side Table (lights both Lounge Chair & Bedside!)
       cyl(tx, 0.52, tz, 0.085, 0.11, 0.085, [0.94,0.90,0.84,1], { emissive:isEve?[0.75,0.52,0.26]:[0.24,0.20,0.14] });
       sphere(tx, 0.60, tz, 0.20, 0.11, 0.20, [0.98,0.93,0.86,1], { emissive:isEve?[1.20,0.82,0.42]:[0.36,0.28,0.20] });
@@ -1417,39 +1554,43 @@
       }
     };
 
+    const bpRug = getFurnOpt('rug'), bpBed = getFurnOpt('bedFrame'), bpCurt = getFurnOpt('curtains'), bpChair = getFurnOpt('chair'), bpTbl = getFurnOpt('sideTable'), bpDesk = getFurnOpt('desk'), bpShoe = getFurnOpt('shoeCab');
+    const txtOn = (hex) => { const c=parseInt(hex.slice(1),16); return (((c>>16)&255)*0.299 + ((c>>8)&255)*0.587 + (c&255)*0.114) > 155 ? '#0f172a' : '#f8fafc'; };
+
     if (p1) {
-      rect(0.83, 0.66, 1.90, 1.35, '#59544e', '#a39a8e', '', '');
-      ctx.fillStyle='#f8fafc'; ctx.font='600 10px system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('Oatmeal Rug', px(1.86), pz(0.95));
-      ctx.fillStyle='rgba(248,250,252,0.78)'; ctx.font='9px ui-monospace,monospace';
+      rect(0.83, 0.66, 1.90, 1.35, bpRug.hex, '#a39a8e', '', '');
+      const rc = txtOn(bpRug.hex);
+      ctx.fillStyle=rc; ctx.font='600 10px system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('Area Rug', px(1.86), pz(0.95));
+      ctx.fillStyle=rc==='#f8fafc'?'rgba(248,250,252,0.80)':'rgba(15,23,42,0.78)'; ctx.font='9px ui-monospace,monospace';
       ctx.fillText('1.90 × 1.35 m', px(1.86), pz(0.95)+12);
     }
     rect(0.24, 0.02, 1.54, 0.30, '#e2e8f0', p3?'#f59e0b':'#64748b', p3?'Backlit Marble TV':'Marble TV Console', '1.54 × 0.30 m', '#0f172a');
-    rect(1.98, 0.02, 1.18, 0.10, p1?'#4b5565':'#475569', '#94a3b8', '', '');
+    rect(1.98, 0.02, 1.18, 0.10, p1?bpCurt.hex:'#475569', '#94a3b8', '', '');
 
     if (p2) {
-      // Bought Silver-Velvet & Gold Bed (North-South, Headrest at Window!)
-      rect(0.04, 1.32, 1.66, 2.06, '#6d727a', '#c99a2e', 'Silver-Velvet Bed', '1.66 × 2.06 m');
+      // Bought / Customized Velvet & Gold Bed (North-South, Headrest at Window!)
+      rect(0.04, 1.32, 1.66, 2.06, bpBed.hex, '#c99a2e', 'Velvet Bed', '1.66 × 2.06 m', txtOn(bpBed.hex));
       ctx.fillStyle='#c99a2e'; ctx.fillRect(px(0.04), pz(3.26), 1.66*scale, 0.12*scale); // Headrest at South Window!
       ctx.fillStyle='#8b4f22'; ctx.fillRect(px(0.70), pz(3.26), 0.34*scale, 0.12*scale); // Wood niche
-      // Bought Cream Bouclé Chair & Round Black Side Table
-      ctx.fillStyle='#dfd8c8'; ctx.strokeStyle='#16181c'; ctx.lineWidth=2;
+      // Lounge Chair & Round Side Table
+      ctx.fillStyle=bpChair.hex; ctx.strokeStyle='#16181c'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(px(2.54), pz(1.68), 0.34*scale, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#0f172a'; ctx.font='600 9px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('Bouclé', px(2.54), pz(1.68));
-      ctx.fillStyle='#16181c'; ctx.strokeStyle='#c99a2e'; ctx.lineWidth=1.4;
+      ctx.fillStyle=txtOn(bpChair.hex); ctx.font='600 9px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('Chair', px(2.54), pz(1.68));
+      ctx.fillStyle=bpTbl.hex; ctx.strokeStyle='#c99a2e'; ctx.lineWidth=1.4;
       ctx.beginPath(); ctx.arc(px(2.00), pz(2.02), 0.22*scale, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#f8fafc'; ctx.font='600 8px system-ui'; ctx.fillText('Tbl', px(2.00), pz(2.02));
+      ctx.fillStyle=txtOn(bpTbl.hex); ctx.font='600 8px system-ui'; ctx.fillText('Tbl', px(2.00), pz(2.02));
       // NW Backlit Mirror
       rect(0.00, 0.56, 0.06, 0.56, '#fbbf24', '#fbbf24', '', '');
     } else {
       rect(0.02, 1.48, 1.54, 1.90, '#1e3a8a', '#60a5fa', 'Divan Bed', '1.54 × 1.90 m');
     }
 
-    if (p5) rect(2.11, R.D-0.21, 0.86, 0.20, '#3c4350', '#c99a2e', 'Shoe Cab.', '');
+    if (p5) rect(2.11, R.D-0.21, 0.86, 0.20, bpShoe.hex, '#c99a2e', 'Shoe Cab.', '', txtOn(bpShoe.hex));
     else    rect(2.22, R.D-0.32, 0.88, 0.24, '#292c33', '#71717a', 'Slippers', '');
 
     rect(3.26, 0.00, 1.60, 0.58, '#6f4329', p1?'#c99a2e':'#c08457', '3-Door Wardrobe', p1?'Black Pulls':'1.60 × 0.58 m');
-    if (p4) rect(3.46, 1.44, 1.50, 0.56, '#744b30', '#f59e0b', 'Walnut Exec. Desk', '1.50 × 0.56 m');
+    if (p4) rect(3.46, 1.44, 1.50, 0.56, bpDesk.hex, '#f59e0b', 'Exec. Desk', '1.50 × 0.56 m', txtOn(bpDesk.hex));
     else    rect(3.55, 1.44, 1.13, 0.56, '#15803d', '#86efac', 'Green Desk', '1.13 × 0.56 m');
 
     const chX = p4 ? 4.18 : 4.46;
@@ -1541,6 +1682,68 @@
   const pinsLayer=document.getElementById('pinsLayer'), pinEls=new Map(), sidebar=document.getElementById('sidebar');
 
   function buildUI() {
+    // 1. Build 4-Color Wall Paint Grid
+    const wg = document.getElementById('wallPaintGrid'); wg.innerHTML = '';
+    Object.values(PAINTS).forEach(pt => {
+      const btn = document.createElement('button');
+      btn.dataset.paint = pt.id;
+      btn.setAttribute('role', 'radio');
+      btn.title = pt.name;
+      btn.className = 'paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors';
+      btn.innerHTML = `<span class="w-full h-5 rounded border border-white/25" style="background:${pt.hex}"></span><span class="text-[10px] font-semibold leading-tight truncate max-w-full">${pt.short}</span><span class="text-[9px] font-mono text-[var(--muted-foreground)]">${pt.hex}</span>`;
+      btn.addEventListener('click', () => {
+        state.wallPaint = pt.id; state.colors.wall = pt.id;
+        state.viewDesign = 'after'; PHASES[0].enabled = true; syncUI();
+      });
+      wg.appendChild(btn);
+    });
+
+    // 2. Build 8 Independent Furniture Color Matchers (4 Harmonized Colors Each!)
+    const fl = document.getElementById('furnMatcherList'); fl.innerHTML = '';
+    FURN_PALETTES.forEach(grp => {
+      const card = document.createElement('div');
+      card.className = 'p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]/80 space-y-1.5';
+      const top = document.createElement('div');
+      top.className = 'flex items-center justify-between gap-2';
+      const nameBtn = document.createElement('button');
+      nameBtn.type = 'button';
+      nameBtn.title = `Focus camera on ${grp.label}`;
+      nameBtn.className = 'text-xs font-semibold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors text-left truncate';
+      nameBtn.textContent = grp.label;
+      nameBtn.addEventListener('click', () => { stopTour(); applyPreset(grp.focus); });
+      const activeLbl = document.createElement('span');
+      activeLbl.id = `lblCol_${grp.key}`;
+      activeLbl.className = 'text-[10px] font-mono text-[var(--muted-foreground)] truncate';
+      top.appendChild(nameBtn); top.appendChild(activeLbl);
+
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-4 gap-1.5';
+      row.setAttribute('role', 'radiogroup');
+      row.setAttribute('aria-label', `${grp.label} color`);
+      grp.options.forEach(opt => {
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.dataset.fkey = grp.key;
+        sw.dataset.fopt = opt.id;
+        sw.title = `${opt.name} (${opt.hex})`;
+        sw.setAttribute('aria-label', `${grp.label}: ${opt.name}`);
+        sw.className = 'furn-sw h-7 rounded-md border border-white/25 transition-all relative flex items-center justify-center hover:scale-[1.03]';
+        sw.style.background = opt.hex;
+        sw.innerHTML = `<span class="sw-dot hidden w-2 h-2 rounded-full bg-white shadow ring-1 ring-black/60"></span>`;
+        sw.addEventListener('click', () => {
+          state.colors[grp.key] = opt.id;
+          state.viewDesign = 'after';
+          const ph = PHASES.find(p => p.id === grp.phase);
+          if (ph) ph.enabled = true;
+          syncUI();
+        });
+        row.appendChild(sw);
+      });
+      card.appendChild(top); card.appendChild(row);
+      fl.appendChild(card);
+    });
+
+    // 3. Build Phases & Room Hotspots (Tab 2)
     const pl=document.getElementById('phaseList'); pl.innerHTML='';
     PHASES.forEach(ph=>{
       const label=document.createElement('label');
@@ -1556,7 +1759,7 @@
       btn.className='pin-dot group flex items-center gap-1.5 p-1 rounded-full text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-md hover:border-[var(--primary)] whitespace-nowrap';
       btn.setAttribute('aria-label',`Inspect ${item.title}`); btn.title=item.title;
       btn.innerHTML=`<span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold flex items-center justify-center shrink-0">${idx+1}</span><span class="hidden group-hover:inline pr-1.5">${item.tag}</span>`;
-      btn.addEventListener('click',(e)=>{ e.stopPropagation(); stopTour(); selectHotspot(item.id,true); });
+      btn.addEventListener('click',(e)=>{ e.stopPropagation(); stopTour(); state.sidebarTab='phases'; if(!state.sidebarOpen){state.sidebarOpen=true;sidebar.classList.remove('hidden');} selectHotspot(item.id,true); });
       pinsLayer.appendChild(btn); pinEls.set(item.id,btn);
 
       const row=document.createElement('button'); row.dataset.hid=item.id;
@@ -1614,13 +1817,40 @@
     setTab('btnAfter', state.viewDesign==='after'); setTab('btnBefore', state.viewDesign==='before');
     setTab('btnMode3D', state.mode==='3d'); setTab('btnMode2D', state.mode==='2d');
 
+    const isColTab = state.sidebarTab === 'colors';
+    document.getElementById('panelColors').classList.toggle('hidden', !isColTab);
+    document.getElementById('panelPhases').classList.toggle('hidden', isColTab);
+    const setSbTab=(id,on)=>{ const el=document.getElementById(id); el.setAttribute('aria-selected',String(on)); el.className=`flex-1 px-2 py-1.5 text-xs rounded-md transition-colors ${on?'font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]':'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`; };
+    setSbTab('tabColors', isColTab); setSbTab('tabPhases', !isColTab);
+
     const activeCount=PHASES.filter(p=>p.enabled).length;
     const pc=PAINTS[state.wallPaint]||PAINTS.petrol;
+    const customCnt = FURN_PALETTES.filter(g => state.colors[g.key] !== DEFAULT_COLORS[g.key]).length;
     document.getElementById('statusBadge').textContent = state.recording ? 'REC · Capturing Walkthrough...' :
-      (state.viewDesign==='before' ? 'BEFORE · Original Room (Bed by Window)' : `UPGRADED · ${pc.name} · ${activeCount}/5 Phases`);
+      (state.viewDesign==='before' ? 'BEFORE · Original Room (Bed by Window)' :
+        `UPGRADED · ${pc.name}${customCnt ? ` · ${customCnt} Custom Piece${customCnt>1?'s':''}` : ` · ${activeCount}/5 Phases`}`);
 
     document.querySelectorAll('input[data-phase]').forEach(cb=>{ const ph=PHASES.find(p=>p.id===cb.dataset.phase); if(ph) cb.checked=state.viewDesign==='after'&&ph.enabled; });
-    document.querySelectorAll('.paint-btn').forEach(b=>{ const on=b.dataset.paint===state.wallPaint; b.classList.toggle('border-[var(--primary)]',on); b.classList.toggle('border-[var(--border)]',!on); });
+    document.querySelectorAll('.paint-btn').forEach(b=>{
+      const on=b.dataset.paint===state.wallPaint;
+      b.setAttribute('aria-checked', String(on));
+      b.classList.toggle('border-[var(--primary)]',on); b.classList.toggle('border-[var(--border)]',!on);
+    });
+    FURN_PALETTES.forEach(grp => {
+      const opt = getFurnOpt(grp.key);
+      const lbl = document.getElementById(`lblCol_${grp.key}`);
+      if (lbl) lbl.textContent = `${opt.name.replace(' ★','')} · ${opt.hex}`;
+    });
+    document.querySelectorAll('.furn-sw').forEach(b => {
+      const on = state.colors[b.dataset.fkey] === b.dataset.fopt;
+      b.setAttribute('aria-checked', String(on));
+      b.classList.toggle('ring-2', on);
+      b.classList.toggle('ring-[var(--primary)]', on);
+      b.classList.toggle('ring-offset-1', on);
+      b.classList.toggle('ring-offset-[#0f1115]', on);
+      const dot = b.querySelector('.sw-dot');
+      if (dot) dot.classList.toggle('hidden', !on);
+    });
 
     const tb=document.getElementById('btnTour'); tb.textContent=state.tourActive?'Stop Tour':'Auto Tour'; tb.classList.toggle('bg-[var(--primary)]',state.tourActive); tb.classList.toggle('text-[var(--primary-foreground)]',state.tourActive);
     const rb=document.getElementById('btnRecord'); rb.textContent=state.recording?'Stop & Save':'Record Video'; rb.classList.toggle('bg-[var(--destructive)]',state.recording); rb.classList.toggle('text-[var(--destructive-foreground)]',state.recording);
@@ -1628,9 +1858,9 @@
     document.querySelectorAll('.preset-btn').forEach(b=>{ const on=b.dataset.preset===state.activePreset; b.classList.toggle('bg-[var(--primary)]',on); b.classList.toggle('text-[var(--primary-foreground)]',on); b.classList.toggle('text-[var(--muted-foreground)]',!on); b.classList.toggle('hover:bg-[var(--secondary)]',!on); });
     document.querySelectorAll('.mood-btn').forEach(b=>{ const on=b.dataset.mood===state.mood; b.classList.toggle('bg-[var(--primary)]',on); b.classList.toggle('text-[var(--primary-foreground)]',on); b.classList.toggle('text-[var(--muted-foreground)]',!on); b.classList.toggle('hover:bg-[var(--secondary)]',!on); });
     const setLbl=(id,t,on)=>{ const el=document.getElementById(id); el.textContent=t; el.classList.toggle('text-[var(--primary)]',on); el.classList.toggle('text-[var(--muted-foreground)]',!on); };
-    setLbl('lblWardrobe',state.wardrobeOpen?'Open':'Closed',state.wardrobeOpen);
-    setLbl('lblDoor',state.doorOpen?'Open':'Closed',state.doorOpen);
-    setLbl('lblFan',state.fanOn?'On':'Paused',state.fanOn);
+    setLbl('lblWardrobe',state.wardrobeOpen?'Open':'Off',state.wardrobeOpen);
+    setLbl('lblDoor',state.doorOpen?'Open':'Off',state.doorOpen);
+    setLbl('lblFan',state.fanOn?'On':'Off',state.fanOn);
     setLbl('lblCutaway',state.cutawayMode==='auto'?'Auto':(state.cutawayMode==='all'?'Open':'Full'),state.cutawayMode!=='off');
     setLbl('lblPins',state.showPins?'Shown':'Hidden',state.showPins);
     if (state.mode==='2d') renderBlueprint();
@@ -1664,9 +1894,23 @@
   document.getElementById('togFan').addEventListener('click',()=>{ state.fanOn=!state.fanOn; syncUI(); });
   document.getElementById('togCutaway').addEventListener('click',()=>{ const o=['auto','all','off']; state.cutawayMode=o[(o.indexOf(state.cutawayMode)+1)%o.length]; syncUI(); });
   document.getElementById('togPins').addEventListener('click',()=>{ state.showPins=!state.showPins; syncUI(); });
+  document.getElementById('tabColors').addEventListener('click',()=>{ state.sidebarTab='colors'; syncUI(); });
+  document.getElementById('tabPhases').addEventListener('click',()=>{ state.sidebarTab='phases'; syncUI(); });
+  document.getElementById('btnResetColors').addEventListener('click',()=>{ state.wallPaint=DEFAULT_COLORS.wall; state.colors={...DEFAULT_COLORS}; state.viewDesign='after'; syncUI(); });
+  document.getElementById('btnCopyMix').addEventListener('click',()=>{
+    const pc=PAINTS[state.wallPaint]||PAINTS.petrol;
+    const lines = [
+      "Access's Room — Custom Color Mix",
+      `• Wall Paint: ${pc.name}`,
+      ...FURN_PALETTES.map(g => { const o=getFurnOpt(g.key); return `• ${g.label}: ${o.name.replace(' ★','')} (${o.hex})`; })
+    ];
+    navigator.clipboard.writeText(lines.join('\n')).then(()=>{
+      const b=document.getElementById('btnCopyMix'); b.textContent='Copied!';
+      setTimeout(()=>{ b.textContent='Copy Mix'; }, 1800);
+    });
+  });
   document.querySelectorAll('.preset-btn').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
   document.querySelectorAll('.mood-btn').forEach(b=>b.addEventListener('click',()=>{ state.mood=b.dataset.mood; syncUI(); }));
-  document.querySelectorAll('.paint-btn').forEach(b=>b.addEventListener('click',()=>{ state.wallPaint=b.dataset.paint; state.viewDesign='after'; PHASES[0].enabled=true; syncUI(); }));
   window.addEventListener('resize',()=>{ if(state.mode==='2d') renderBlueprint(); });
 
   buildUI(); syncUI();

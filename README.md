@@ -12,9 +12,9 @@ Interactive WebGL 3D room transformation, live Before/After comparison, live 3-s
 2. **Slate Steel-Blue Grommet Curtains (`#4B5565`)** — Metallic silver grommets on matte-black rods over crisp ivory voile sheers (South window & North passage).
 3. **Cream Bouclé A-Frame Lounge Chair (`70 × 68 × 76 cm`) & Round Matte-Black Drum Side Table (`Ø 44 × 48 cm`)** — Positioned in the newly opened East lounge pocket, 100% clear of both the study alcove entrance and inward-swinging entry door.
 
-## Active Wall Paint Sample (House Reference)
-- **All Room & Study Alcove Walls (Active Default ★):** **Deep Midnight Petrol / Dark Teal-Navy `#0D2431`** (`RGB 13, 36, 49` — sampled directly from Access's exterior house-wall photo; closest formulas: Sherwin-Williams *Dark Night SW 6237*, Benjamin Moore *Dark Harbor CSP-720*, Dulux *Midnight Petrol* Matte).
-- **Live Wall Paint Matcher:** Toggle live inside the 3D tour between **Deep Petrol (`#0D2431`)**, **Warm Greige (`#CFCAC0`)**, and **Soft Linen (`#EAE5DC`)** while all furniture and decor remain unchanged.
+## Interactive Color Studio (4 Wall Paints + 8 × 4 Independent Furniture Matchers)
+- **Wall Paint (4 Colors):** Toggle live between **Deep Petrol ★ (`#0D2431`)** (Access's house-wall sample), **Charcoal Slate (`#363D48`)**, **Warm Greige (`#CFCAC0`)**, and **Soft Linen (`#EAE5DC`)**.
+- **8 Independent Furniture Switchers (4 Harmonized Colors Each):** Independently switch the color of **Bed Frame**, **Bedding Set**, **Curtains & Blind**, **Lounge Chair**, **Side Table**, **Area Rug**, **Desk & Shelves**, and **Shoe Cabinet** without altering any other piece or wall color — synced across both 3D WebGL and the 2D floor plan, with 1-click **Copy Mix** and **Reset All**.
 
 ## 5 Buy-As-You-Save Upgrade Phases
 1. **Phase 1 — Paint, Bought Slate Curtains, Rug & Hardware:** Warm Greige walls (`#CFCAC0`) + Storm Slate study accent (`#3C4350`), bought slate steel-blue grommet curtains over ivory sheers, `190 × 135 cm` oatmeal-taupe woven rug with slate inlay border, clean carved entry door, and matte-black & brushed-gold wardrobe pulls.
