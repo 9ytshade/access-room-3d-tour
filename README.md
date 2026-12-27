@@ -12,10 +12,9 @@ Interactive WebGL 3D room transformation, live Before/After comparison, live 3-s
 2. **Slate Steel-Blue Grommet Curtains (`#4B5565`)** — Metallic silver grommets on matte-black rods over crisp ivory voile sheers (South window & North passage).
 3. **Cream Bouclé A-Frame Lounge Chair (`70 × 68 × 76 cm`) & Round Matte-Black Drum Side Table (`Ø 44 × 48 cm`)** — Positioned in the newly opened East lounge pocket, 100% clear of both the study alcove entrance and inward-swinging entry door.
 
-## Recommended Unified Color Palette
-- **Main Bedroom Walls (Recommended ★):** **Warm Architectural Greige `#CFCAC0`** (*Dulux Egyptian Cotton / Goose Down* or *Sherwin-Williams Agreeable Gray SW 7029*, Matte) — bridges cool silver velvet & slate steel-blue curtains with warm cream bouclé, beige floor tiles, honey headboard niche, walnut wardrobe & brushed gold.
-- **Study Alcove Desk Accent Wall:** **Muted Storm Slate `#3C4350`** — directly echoes his slate steel-blue curtains behind the walnut executive desk.
-- **Live Wall Paint Matcher:** Toggle between Warm Greige (`#CFCAC0`), Soft Linen (`#EAE5DC`), and Moody Slate (`#464D58`) live inside the 3D tour.
+## Active Wall Paint Sample (House Reference)
+- **All Room & Study Alcove Walls (Active Default ★):** **Deep Midnight Petrol / Dark Teal-Navy `#0D2431`** (`RGB 13, 36, 49` — sampled directly from Access's exterior house-wall photo; closest formulas: Sherwin-Williams *Dark Night SW 6237*, Benjamin Moore *Dark Harbor CSP-720*, Dulux *Midnight Petrol* Matte).
+- **Live Wall Paint Matcher:** Toggle live inside the 3D tour between **Deep Petrol (`#0D2431`)**, **Warm Greige (`#CFCAC0`)**, and **Soft Linen (`#EAE5DC`)** while all furniture and decor remain unchanged.
 
 ## 5 Buy-As-You-Save Upgrade Phases
 1. **Phase 1 — Paint, Bought Slate Curtains, Rug & Hardware:** Warm Greige walls (`#CFCAC0`) + Storm Slate study accent (`#3C4350`), bought slate steel-blue grommet curtains over ivory sheers, `190 × 135 cm` oatmeal-taupe woven rug with slate inlay border, clean carved entry door, and matte-black & brushed-gold wardrobe pulls.

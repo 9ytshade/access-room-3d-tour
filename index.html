@@ -7,7 +7,7 @@
   <meta name="description" content="Interactive 3D WebGL room upgrade built around Access's actual purchased silver-velvet & gold bed, slate steel-blue grommet curtains, and cream bouclé A-frame lounge chair — with live wall paint switcher, Before/After toggle, and 2D blueprint." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Access's Room — Quiet-Luxury 3D Upgrade &amp; Color Palette" />
-  <meta property="og:description" content="Explore Access's room styled around his purchased silver-velvet bed, slate-blue curtains &amp; cream bouclé chair with Warm Greige walls (#CFCAC0) and Storm Slate study alcove." />
+  <meta property="og:description" content="Explore Access's room styled around his purchased silver-velvet bed, slate-blue curtains &amp; cream bouclé chair with his chosen Deep Petrol walls (#0D2431)." />
   <meta property="og:url" content="https://9ytshade.github.io/access-room-3d-tour/" />
   <meta property="og:image" content="https://9ytshade.github.io/access-room-3d-tour/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -57,8 +57,8 @@
         <a href="./catalog.html" class="px-2.5 py-1 text-xs font-medium rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap transition-colors">3D Furniture &amp; Color Specs (12)</a>
       </div>
       <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#CFCAC0]"></span>
-        PALETTE · WARM GREIGE #CFCAC0 · SLATE BLUE · SILVER · CREAM · GOLD
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0D2431] ring-1 ring-white/40"></span>
+        WALL PAINT · DEEP PETROL #0D2431 · SLATE BLUE · SILVER · CREAM · GOLD
       </span>
     </nav>
 
@@ -68,7 +68,7 @@
         <div class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] shrink-0"></div>
         <div class="min-w-0">
           <h1 class="text-sm font-semibold tracking-tight truncate">Access's Room — Quiet-Luxury Suite Built Around His Purchased Furniture</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Silver-Velvet Bed (Head by Window) · Slate-Blue Curtains · Cream Bouclé Chair &amp; Black Table · Warm Greige Walls (#CFCAC0)</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Silver-Velvet Bed (Head by Window) · Slate-Blue Curtains · Cream Bouclé Chair &amp; Black Table · Deep Petrol Walls (#0D2431)</p>
         </div>
       </div>
 
@@ -120,7 +120,7 @@
 
         <!-- Top-Right Status Badge -->
         <div id="statusBadge" class="hidden md:block absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-sm text-xs font-mono text-[var(--muted-foreground)] pointer-events-none z-10">
-          UPGRADED · Warm Greige #CFCAC0 · 5/5 Phases
+          UPGRADED · Deep Petrol #0D2431 · 5/5 Phases
         </div>
 
         <!-- Bottom Camera Presets -->
@@ -151,20 +151,20 @@
             <button id="btnResetView" class="text-xs text-[var(--link)] hover:underline px-1">Reset View</button>
           </div>
           <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Wall Paint Color">
-            <button data-paint="greige" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--primary)] bg-[var(--background)] transition-colors">
+            <button data-paint="petrol" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--primary)] bg-[var(--background)] transition-colors">
+              <span class="w-full h-4 rounded border border-white/25" style="background:#0D2431"></span>
+              <span class="text-[10px] font-semibold leading-tight">Deep Petrol ★</span>
+              <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#0D2431</span>
+            </button>
+            <button data-paint="greige" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors">
               <span class="w-full h-4 rounded border border-white/20" style="background:#CFCAC0"></span>
-              <span class="text-[10px] font-semibold leading-tight">Warm Greige ★</span>
+              <span class="text-[10px] font-medium leading-tight">Warm Greige</span>
               <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#CFCAC0</span>
             </button>
             <button data-paint="alabaster" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors">
               <span class="w-full h-4 rounded border border-white/20" style="background:#EAE5DC"></span>
               <span class="text-[10px] font-medium leading-tight">Soft Linen</span>
               <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#EAE5DC</span>
-            </button>
-            <button data-paint="slate" class="paint-btn flex flex-col items-center gap-1 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--muted-foreground)] transition-colors">
-              <span class="w-full h-4 rounded border border-white/20" style="background:#464D58"></span>
-              <span class="text-[10px] font-medium leading-tight">Moody Slate</span>
-              <span class="text-[9px] font-mono text-[var(--muted-foreground)]">#464D58</span>
             </button>
           </div>
 
@@ -199,12 +199,12 @@
         <!-- Detail Inspector Card -->
         <div id="detailCard" class="p-3.5 border-b border-[var(--border)] bg-[var(--background)] space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="detailTag" class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Color Harmony</span>
-            <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">Warm Greige #CFCAC0</span>
+            <span id="detailTag" class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Paint Sample</span>
+            <span id="detailDims" class="text-xs font-mono text-[var(--muted-foreground)]">Deep Petrol #0D2431</span>
           </div>
-          <h2 id="detailTitle" class="text-sm font-semibold">Why Warm Greige Unifies Every Bought Piece</h2>
+          <h2 id="detailTitle" class="text-sm font-semibold">Access's Chosen Wall Paint (#0D2431)</h2>
           <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
-            Warm Architectural Greige (#CFCAC0 — Dulux Egyptian Cotton / SW Agreeable Gray) bridges his cool silver-velvet bed &amp; slate steel-blue curtains WITH his warm cream bouclé chair, honey headboard niche, beige floor tiles, walnut wardrobe &amp; brushed-gold accents. Bed stays North–South (headrest at window), opening 1.50m clear lounge &amp; entry space!
+            Matched directly to his exterior house-wall paint sample (Deep Midnight Petrol / Dark Teal-Navy #0D2431) across all painted walls while keeping his bought silver-velvet bed, slate-blue curtains, cream bouclé chair, round black table &amp; all other pieces completely unchanged so he can judge the wall color first. Use the swatches above to compare live!
           </p>
         </div>
 
@@ -247,16 +247,16 @@
   };
 
   const PAINTS = {
+    petrol:    { name: 'Deep Petrol #0D2431', hex: '#0D2431', accent: '#0D2431', skirt: [0.06,0.15,0.21,1], col: [0.98,0.99,1.00,1] },
     greige:    { name: 'Warm Greige #CFCAC0', hex: '#CFCAC0', accent: '#3C4350', skirt: [0.68,0.65,0.61,1], col: [0.98,0.97,0.95,1] },
-    alabaster: { name: 'Soft Linen #EAE5DC',  hex: '#EAE5DC', accent: '#48515F', skirt: [0.76,0.72,0.67,1], col: [0.99,0.98,0.96,1] },
-    slate:     { name: 'Moody Slate #464D58', hex: '#464D58', accent: '#2D323B', skirt: [0.24,0.26,0.30,1], col: [0.96,0.97,0.99,1] }
+    alabaster: { name: 'Soft Linen #EAE5DC',  hex: '#EAE5DC', accent: '#48515F', skirt: [0.76,0.72,0.67,1], col: [0.99,0.98,0.96,1] }
   };
 
   const PHASES = [
     {
       id: 'p1', num: 1, enabled: true,
-      title: 'Warm Greige Paint, Bought Slate Curtains & Rug',
-      summary: 'Warm Greige walls (#CFCAC0, Dulux Egyptian Cotton / SW Agreeable Gray) + Muted Storm Slate (#3C4350) study wall accent; installs Access\'s BOUGHT slate steel-blue grommet curtains (#4B5565) over ivory sheers, 190×135cm oatmeal-taupe woven rug, clean entry door, and matte-black & gold wardrobe pulls.'
+      title: 'Deep Petrol Paint (#0D2431), Bought Slate Curtains & Rug',
+      summary: 'Applies Access\'s chosen Deep Midnight Petrol / Dark Teal-Navy (#0D2431) wall paint across all room & alcove walls; keeps his BOUGHT slate steel-blue grommet curtains (#4B5565) over ivory sheers, 190×135cm oatmeal-taupe woven rug, clean entry door, and matte-black & gold wardrobe pulls.'
     },
     {
       id: 'p2', num: 2, enabled: true,
@@ -306,12 +306,12 @@
       desc: 'Access\'s purchased warm cream bouclé curved-back accent chair with matte-black A-frame legs sits angled toward the TV in the newly opened East lounge pocket — 100% clear of BOTH the alcove entrance and the inward entry door swing! Paired beside his round matte-black drum side table (serving both lounge and bedside with a warm mushroom lamp).'
     },
     {
-      id: 'paint_rug', tag: 'Color Anchor',
-      title: 'Warm Greige Walls (#CFCAC0) & Oatmeal-Taupe Rug',
-      dims: 'Dulux Egyptian Cotton · Rug 190×135cm',
+      id: 'paint_rug', tag: 'Paint Sample',
+      title: 'Deep Petrol Walls (#0D2431) & Oatmeal-Taupe Rug',
+      dims: 'Access\'s Chosen House Paint · Rug 190×135cm',
       pos: [1.82, 0.10, 1.15],
       cam: { target: [1.72, 0.55, 1.55], yaw: -0.36, pitch: 0.52, dist: 3.65 },
-      desc: 'Warm Architectural Greige (#CFCAC0) is the exact bridge tone linking cool silver velvet & slate-blue curtains with warm cream bouclé, beige floor tiles, honey/walnut wood & brushed gold. Paired with a 190×135cm textured oatmeal-taupe woven rug (echoing his chair reference photo).'
+      desc: 'Exact Deep Midnight Petrol / Dark Teal-Navy (#0D2431) sampled from Access\'s house-wall reference photo applied to all walls while leaving every other piece untouched so he can inspect the contrast with his silver bed, slate-blue curtains, cream bouclé chair, walnut wardrobe & 190×135cm oatmeal-taupe rug.'
     },
     {
       id: 'tv_glow', tag: 'Phase 3 · Kept',
@@ -366,7 +366,7 @@
   };
 
   const TOUR_STOPS = [
-    { name: 'dollhouse', dur: 3.8, drift:  0.14, cut: false, title: "Access's Quiet-Luxury Room · Warm Greige #CFCAC0", sub: 'Built Around Bought Silver-Velvet Bed, Slate-Blue Curtains & Cream Bouclé Chair' },
+    { name: 'dollhouse', dur: 3.8, drift:  0.14, cut: false, title: "Access's Room · Deep Petrol Wall Sample #0D2431", sub: 'Chosen House-Wall Paint With Bought Silver-Velvet Bed, Slate Curtains & Bouclé Chair' },
     { name: 'bed',       dur: 3.6, drift: -0.06, cut: false, title: 'Bought Silver-Velvet & Gold Bed (Headrest at Window)', sub: 'North–South Orientation Facing TV · Slate-Blue Grommet Curtains · 1.50m Clear Side' },
     { name: 'lounge',    dur: 3.4, drift: -0.06, cut: false, title: 'Bought Cream Bouclé A-Frame Chair & Black Side Table', sub: 'Open East Lounge Pocket · Oatmeal-Taupe Woven Rug · Warm Mushroom Lamp' },
     { name: 'tv_wall',   dur: 3.4, drift: -0.06, cut: false, title: 'Phase 3 · Backlit Carrara Marble TV Wall & Mirror', sub: 'Kept Marble & Slats · 2700K Halo · Soundbar · NW Backlit Dressing Mirror' },
@@ -381,7 +381,7 @@
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {
     viewDesign: 'after',
-    wallPaint: 'greige', // 'greige' (recommended!) | 'alabaster' | 'slate'
+    wallPaint: 'petrol', // 'petrol' (Access's house sample #0D2431!) | 'greige' | 'alabaster'
     mode: '3d',
     mood: 'day',         // Natural Day default so true Warm Greige / Slate Blue / Silver / Cream colors read accurately!
     wardrobeOpen: false, wardrobeAnim: 0,
@@ -558,19 +558,21 @@
     let _s = 144101;
     const rand = () => { _s = (_s * 16807) % 2147483647; return (_s - 1) / 2147483646; };
 
-    function makePlaster(hex) {
+    function makePlaster(hex, dark=false) {
       return uploadTex(gl, mkCanvas(256, 256, (ctx, w, h) => {
         ctx.fillStyle = hex; ctx.fillRect(0, 0, w, h);
+        const hi = dark ? 'rgba(255,255,255,0.007)' : 'rgba(255,255,255,0.028)';
+        const lo = dark ? 'rgba(0,0,0,0.014)' : 'rgba(25,28,34,0.026)';
         for (let i=0; i<1800; i++) {
-          ctx.fillStyle = rand()>0.5 ? 'rgba(255,255,255,0.028)' : 'rgba(25,28,34,0.026)';
-          ctx.fillRect(rand()*w, rand()*h, 4+rand()*5, 4+rand()*5);
+          ctx.fillStyle = rand()>0.5 ? hi : lo;
+          ctx.fillRect(rand()*w, rand()*h, 3+rand()*4, 3+rand()*4);
         }
       }));
     }
-    T.wallGreige    = makePlaster('#cfcac0'); // Recommended Warm Architectural Greige!
-    T.wallAlabaster = makePlaster('#eae5dc'); // Soft Linen
-    T.wallSlate     = makePlaster('#464d58'); // Moody Slate
-    T.wallAccent    = makePlaster('#3c4350'); // Study Alcove Storm Slate Accent
+    T.wallPetrol    = makePlaster('#0f2a38', true); // Access's Chosen House-Wall Sample (smooth velvety matte #0D2431!)
+    T.wallGreige    = makePlaster('#cfcac0'); // Warm Architectural Greige (comparison swatch)
+    T.wallAlabaster = makePlaster('#eae5dc'); // Soft Linen (comparison swatch)
+    T.wallAccent    = makePlaster('#3c4350', true); // Study Alcove Storm Slate Accent (for light swatches)
     T.wallWhite     = makePlaster('#eceee9'); // Original White
 
     // Existing 40cm Beige Ceramic Floor Tile & Ceiling Panel Grid
@@ -863,10 +865,10 @@
     const showCeiling  = !cutAll && state.activePreset !== 'top' && !(cutAuto && cy > R.H - 0.18);
 
     const isEve = state.mood === 'evening', isDay = state.mood === 'day';
-    const paintCfg = PAINTS[state.wallPaint] || PAINTS.greige;
-    const wallTex = p1 ? (state.wallPaint==='greige' ? texs.wallGreige : (state.wallPaint==='alabaster' ? texs.wallAlabaster : texs.wallSlate)) : texs.wallWhite;
+    const paintCfg = PAINTS[state.wallPaint] || PAINTS.petrol;
+    const wallTex = p1 ? (state.wallPaint==='petrol' ? texs.wallPetrol : (state.wallPaint==='greige' ? texs.wallGreige : texs.wallAlabaster)) : texs.wallWhite;
     const wallCol = p1 ? paintCfg.col : [0.97, 0.98, 0.96, 1.0];
-    const alcDeskWallTex = (p1 && p4) ? texs.wallAccent : wallTex; // Muted Storm Slate (#3C4350) study desk accent wall!
+    const alcDeskWallTex = (p1 && p4 && state.wallPaint!=='petrol') ? texs.wallAccent : wallTex; // Deep Petrol covers ALL walls cleanly!
     const skirtCol = p1 ? paintCfg.skirt : [0.78, 0.71, 0.63, 1.0];
     const tWall = 0.12, alcW = R.ALC_X2 - R.ALC_X1;
     const ledGlow = isEve ? [1.16, 0.62, 0.22] : [0.76, 0.44, 0.18];
@@ -1063,7 +1065,7 @@
     if (showNorth) box(R.ALC_X1+alcW/2, R.H/2, -tWall/2, alcW+tWall*2, R.H, tWall, wallCol, { tex:wallTex });
     if (showAlcSouth) {
       box(R.ALC_X1+alcW/2, R.H/2, R.ALC_Z2+tWall/2, alcW+tWall*2, R.H, tWall, [0.98,0.98,1,1], { tex:alcDeskWallTex, uvScale:[1.5,2.0] });
-      box(R.ALC_X1+alcW/2, 0.048, R.ALC_Z2-0.007, alcW, 0.096, 0.014, (p1&&p4)?[0.24,0.27,0.32,1]:skirtCol);
+      box(R.ALC_X1+alcW/2, 0.048, R.ALC_Z2-0.007, alcW, 0.096, 0.014, (p1&&p4&&state.wallPaint!=='petrol')?[0.24,0.27,0.32,1]:skirtCol);
     }
     if (showAlcEast) {
       box(R.ALC_X2+tWall/2, R.H/2, 0.36, tWall, R.H, 0.72, wallCol, { tex:wallTex });
@@ -1089,7 +1091,7 @@
       // Kept Split AC + AVS Voltage Protector
       box(R.ALC_X2-0.115, 2.54, 1.24, 0.22, 0.27, 0.88, [0.91,0.90,0.85,1], { shininess:48, spec:0.24 });
       box(R.ALC_X2-0.226, 2.46, 1.24, 0.012, 0.045, 0.80, [0.22,0.23,0.25,1]);
-      box(R.ALC_X2-0.016, 2.44, 1.94, 0.02, 0.82, 0.022, p1?[0.68,0.66,0.62,1]:[0.92,0.93,0.94,1]);
+      box(R.ALC_X2-0.016, 2.44, 1.94, 0.02, 0.82, 0.022, p1?(state.wallPaint==='petrol'?[0.08,0.20,0.27,1]:[0.68,0.66,0.62,1]):[0.92,0.93,0.94,1]);
       box(R.ALC_X2-0.045, 2.02, 1.92, 0.07, 0.18, 0.11, [0.90,0.91,0.93,1]);
       box(R.ALC_X2-0.084, 2.06, 1.92, 0.006, 0.022, 0.048, [1.0,0.14,0.10,1], { emissive:[1.3,0.12,0.08] });
       if (!p4) torus(R.ALC_X2-0.04, 1.85, 1.93, 0.13, [0.14,0.15,0.16,1], { ry:Math.PI/2, sz:0.06 });
@@ -1613,7 +1615,7 @@
     setTab('btnMode3D', state.mode==='3d'); setTab('btnMode2D', state.mode==='2d');
 
     const activeCount=PHASES.filter(p=>p.enabled).length;
-    const pc=PAINTS[state.wallPaint]||PAINTS.greige;
+    const pc=PAINTS[state.wallPaint]||PAINTS.petrol;
     document.getElementById('statusBadge').textContent = state.recording ? 'REC · Capturing Walkthrough...' :
       (state.viewDesign==='before' ? 'BEFORE · Original Room (Bed by Window)' : `UPGRADED · ${pc.name} · ${activeCount}/5 Phases`);
 

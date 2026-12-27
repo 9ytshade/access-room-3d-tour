@@ -58,8 +58,8 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
         <div class="min-w-0">
-          <h1 class="text-sm font-semibold tracking-tight truncate">Access's Room — Bought Pieces, Paint Palette &amp; Future Buy Spec Catalog</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Warm Greige (#CFCAC0) + Storm Slate (#3C4350) palette built around his bought Silver-Velvet Bed, Slate-Blue Curtains &amp; Cream Bouclé Chair</p>
+          <h1 class="text-sm font-semibold tracking-tight truncate">Access's Room — Bought Pieces, Paint Sample &amp; Future Buy Spec Catalog</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Deep Petrol (#0D2431) chosen wall paint sample paired with his bought Silver-Velvet Bed, Slate-Blue Curtains &amp; Cream Bouclé Chair</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -256,24 +256,24 @@
       cam: { yaw: 0.42, pitch: 0.14, dist: 3.45 }
     },
     {
-      id: 'ACC-04', zone: 'main', bought: false, zoneLabel: 'Phase 1 · Color Anchor', source: 'Paint + Rug Buy',
-      name: 'Wall Paint Spec (#CFCAC0 Warm Greige + #3C4350 Accent) & Oatmeal-Taupe Rug',
-      placement: 'Main Walls (#CFCAC0) · Study Wall (#3C4350) · Center Floor Rug', qty: 'Paint + 1 Rug',
+      id: 'ACC-04', zone: 'main', bought: false, zoneLabel: 'Phase 1 · Paint Sample', source: 'Paint + Rug Buy',
+      name: 'Wall Paint Sample (#0D2431 Deep Petrol) & Oatmeal-Taupe Rug',
+      placement: 'All Painted Walls (#0D2431) · Crisp White Ceiling · Center Floor Rug', qty: 'Paint + 1 Rug',
       w: 190, d: 135, h: 90,
-      dimNote: 'Rug is 190 × 135 × 1.2 cm (tucks slightly under the bouclé chair & black side table while staying 100% clear of the entry door swing). Rear board shows the exact 3-color paint specification for Access\'s painter.',
-      summary: 'The master color bridge uniting all 3 bought items + existing beige tiles: Matte Warm Architectural Greige (#CFCAC0) on main bedroom walls, Muted Storm Slate (#3C4350) on the study desk wall, and a textured oatmeal-taupe woven rug with slate inlay border.',
+      dimNote: 'Rug stays 190 × 135 × 1.2 cm (untouched). Rear swatch board shows Access\'s exact sampled house-wall paint color (#0D2431 Deep Midnight Petrol / Dark Teal-Navy) plus Warm Greige comparison reference.',
+      summary: 'Access\'s chosen Deep Midnight Petrol / Dark Teal-Navy (#0D2431) interior matte paint sampled directly from his house-wall reference photo, paired with the unchanged 190 × 135 cm oatmeal-taupe woven rug.',
       colors: [
-        { name: 'Warm Greige — Main Walls ★', hex: '#CFCAC0', role: 'Dulux Egyptian Cotton / SW Agreeable Gray' },
-        { name: 'Muted Storm Slate — Study Wall', hex: '#3C4350', role: 'Alcove desk accent echoing slate curtains' },
-        { name: 'Oatmeal-Taupe Woven Rug', hex: '#A39A8E', role: '190 × 135 cm flatweave with slate border' },
-        { name: 'Crisp Matte White — Ceiling', hex: '#F4F3EF', role: 'Clean bright ceiling & grid trim' }
+        { name: 'Deep Petrol — All Walls ★', hex: '#0D2431', role: 'Sampled house-wall paint (SW Dark Night / BM Dark Harbor)' },
+        { name: 'Crisp Matte White — Ceiling', hex: '#F4F3EF', role: 'Clean bright ceiling & grid trim' },
+        { name: 'Oatmeal-Taupe Woven Rug', hex: '#A39A8E', role: '190 × 135 cm flatweave (unchanged)' },
+        { name: 'Warm Greige — Alt Compare', hex: '#CFCAC0', role: 'Available 1-click comparison swatch in 3D view' }
       ],
-      material: 'Washable matte emulsion interior paint (2 coats over primer): Warm Architectural Greige (#CFCAC0, LRV ~62) for main walls + Muted Storm Slate (#3C4350) on the alcove South desk wall only; 10 mm low-pile oatmeal-taupe polypropylene/cotton flatweave rug with non-slip backing.',
+      material: 'Washable matte emulsion interior paint (2–3 coats over dark-tinted primer for rich even coverage): Deep Midnight Petrol (#0D2431, RGB 13,36,49) across main bedroom & study alcove walls; existing 10 mm low-pile oatmeal-taupe rug spec kept unchanged.',
       notes: [
-        'Ask the paint mixer for Dulux "Egyptian Cotton" (or "Goose Down") or Sherwin-Williams "Agreeable Gray SW 7029" in Matte / Eggshell finish.',
-        'Why it works: Warm Greige has just enough grey to flatter his cool silver bed & slate-blue curtains, and just enough beige undertone to harmonize with his cream bouclé chair, beige floor tiles, honey headboard niche & walnut wardrobe.'
+        'Show your painter this exact swatch (#0D2431 / RGB 13, 36, 49) — closest major paint formulas are Sherwin-Williams "Dark Night (SW 6237)", Benjamin Moore "Dark Harbor (CSP-720)" / "Deep Royal", or Dulux "Night Jewels 1 / Midnight Petrol" in Matte finish.',
+        'All furniture, bedding, curtains, and rugs were kept 100% unchanged first so Access can preview the exact wall color before deciding whether any accent colors need adjusting.'
       ],
-      keywords: 'Dulux Egyptian Cotton matte paint Sherwin Williams Agreeable Gray SW 7029 oatmeal taupe woven flatweave rug 190x135cm',
+      keywords: 'Deep Midnight Petrol matte paint #0D2431 Sherwin Williams Dark Night SW 6237 Benjamin Moore Dark Harbor oatmeal taupe rug 190x135cm',
       roomLink: './index.html#dollhouse',
       cam: { yaw: -0.45, pitch: 0.44, dist: 3.30 }
     },
@@ -585,16 +585,16 @@
       }),
       paintBoard: mkTex(256,256,(ctx,w,h)=>{
         ctx.fillStyle='#171a20'; ctx.fillRect(0,0,w,h);
-        ctx.fillStyle='#cfcac0'; ctx.fillRect(14,16,142,162);
-        ctx.fillStyle='#3c4350'; ctx.fillRect(166,16,76,102);
+        ctx.fillStyle='#113041'; ctx.fillRect(14,16,142,162);
+        ctx.fillStyle='#cfcac0'; ctx.fillRect(166,16,76,102);
         ctx.fillStyle='#f4f3ef'; ctx.fillRect(166,128,76,50);
-        ctx.fillStyle='#1f2329'; ctx.font='700 13px system-ui'; ctx.fillText('WARM GREIGE',22,42);
-        ctx.font='600 11px ui-monospace'; ctx.fillText('#CFCAC0 · MAIN',22,60);
-        ctx.fillStyle='#e2e8f0'; ctx.font='700 11px system-ui'; ctx.fillText('SLATE',174,40);
-        ctx.font='600 10px ui-monospace'; ctx.fillText('#3C4350',174,56);
+        ctx.fillStyle='#f1f5f9'; ctx.font='700 13px system-ui'; ctx.fillText('DEEP PETROL',22,42);
+        ctx.font='600 11px ui-monospace'; ctx.fillText('#0D2431 · ALL WALLS',22,60);
+        ctx.fillStyle='#1f2329'; ctx.font='700 10px system-ui'; ctx.fillText('GREIGE ALT',170,40);
+        ctx.font='600 10px ui-monospace'; ctx.fillText('#CFCAC0',170,56);
         ctx.fillStyle='#1f2329'; ctx.font='700 10px system-ui'; ctx.fillText('CEILING',174,154);
-        ctx.fillStyle='#e2e8f0'; ctx.font='600 11px system-ui'; ctx.fillText('Dulux Egyptian Cotton / SW Agreeable Gray',16,204);
-        ctx.fillStyle='#c99a2e'; ctx.font='600 10px ui-monospace'; ctx.fillText('UNIFIED BRIDGE PALETTE FOR ACCESS',16,226);
+        ctx.fillStyle='#e2e8f0'; ctx.font='600 11px system-ui'; ctx.fillText('SW Dark Night / BM Dark Harbor (Matte)',16,204);
+        ctx.fillStyle='#c99a2e'; ctx.font='600 10px ui-monospace'; ctx.fillText('SAMPLED FROM HOUSE WALL PHOTO',16,226);
       }),
       walnut: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#744b30';ctx.fillRect(0,0,w,h); for(let y=0;y<h;y+=4){ctx.fillStyle=y%8===0?'rgba(42,22,12,0.18)':'rgba(175,120,82,0.12)';ctx.fillRect(0,y,w,3);} }, false),
       honeyWood: mkTex(256,256,(ctx,w,h)=>{ ctx.fillStyle='#8b4f22';ctx.fillRect(0,0,w,h); for(let y=0;y<h;y+=4){ctx.fillStyle=y%8===0?'rgba(50,24,10,0.18)':'rgba(205,142,84,0.14)';ctx.fillRect(0,y,w,3);} }, false),
